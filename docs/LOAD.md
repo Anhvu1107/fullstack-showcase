@@ -1,6 +1,6 @@
 # Access and performance across ten apps
 
-The [hosted Worker](https://anhvu-fullstack.chatgpt-busi-6836.chatgpt.site/) uses a different backend. These are measurements from local Fastify processes with file-backed SQLite and synthetic data. Click a project for its exact workload, reproducible commands and raw JSON.
+These are measurements from local Fastify processes with file-backed SQLite and synthetic data. Click a project for its exact workload, reproducible commands and raw JSON.
 
 **460,584 measured requests** included 440,537 HTTP 200 responses, 16,297 expected 401/403 responses and 3,750 expected version conflicts. All checks passed. The applications committed 6,444 changes across 20 isolated databases.
 
@@ -11,11 +11,11 @@ The [hosted Worker](https://anhvu-fullstack.chatgpt-busi-6836.chatgpt.site/) use
 | [Clearsheet](https://github.com/Anhvu1107/clearsheet-reconcile/blob/main/docs/LOAD.md) | 10,308.83 | 15.78 | 23.32 | 4,855.9 | 2.13 | 23,616 | 124 |
 | [Frostline](https://github.com/Anhvu1107/frostline-monitor/blob/main/docs/LOAD.md) | 9,862.29 | 14.76 | 25.82 | 4,624.69 | 2.13 | 22,296 | 118 |
 | [Shiftweave](https://github.com/Anhvu1107/shiftweave-roster/blob/main/docs/LOAD.md) | 10,821.02 | 14.35 | 22.83 | 5,056.98 | 1.92 | 22,152 | 117 |
-| [Switchyard](../apps/switchyard-flags/docs/LOAD.md) | 11,027.31 | 14.67 | 23.98 | 4,909.34 | 2.05 | 24,240 | 127 |
+| [Switchyard](https://github.com/Anhvu1107/switchyard-flags/blob/main/docs/LOAD.md) | 11,027.31 | 14.67 | 23.98 | 4,909.34 | 2.05 | 24,240 | 127 |
 | [Lotwise](https://github.com/Anhvu1107/lotwise-inventory/blob/main/docs/LOAD.md) | 10,084.91 | 15.49 | 25.37 | 1,978.26 | 5.91 | 22,536 | 118 |
-| [Inkpair](../apps/inkpair-studio/docs/LOAD.md) | 10,758.78 | 13.8 | 24.11 | 5,127.24 | 1.95 | 23,256 | 123 |
-| [Floorvote](../apps/floorvote-ranked/docs/LOAD.md) | 10,513.06 | 14.16 | 23 | 4,104.19 | 2.4 | 22,920 | 121 |
-| [Tracepath](../apps/tracepath-planner/docs/LOAD.md) | 10,412.03 | 13.8 | 22.99 | 4,756.59 | 2.1 | 21,768 | 115 |
+| [Inkpair](https://github.com/Anhvu1107/inkpair-studio/blob/main/docs/LOAD.md) | 10,758.78 | 13.8 | 24.11 | 5,127.24 | 1.95 | 23,256 | 123 |
+| [Floorvote](https://github.com/Anhvu1107/floorvote-ranked/blob/main/docs/LOAD.md) | 10,513.06 | 14.16 | 23 | 4,104.19 | 2.4 | 22,920 | 121 |
+| [Tracepath](https://github.com/Anhvu1107/tracepath-planner/blob/main/docs/LOAD.md) | 10,412.03 | 13.8 | 22.99 | 4,756.59 | 2.1 | 21,768 | 115 |
 
 ## Reading the table
 
@@ -28,6 +28,6 @@ The ten apps were exercised individually. This is a reproducible local integrati
 
 ## Reproduce
 
-Install Node.js 24.2+ and run npm ci at the repository root. Run npm run test:smoke, npm run test:load or npm run test:steady there to exercise the four workspaces. To run one application, use its directory. The six standalone repositories support the same commands. Every runner creates its own loopback service and temporary database.
+Open a repository from the table. Install Node.js 24.2 or later and run npm ci at its root. Run npm run test:smoke, npm run test:load or npm run test:steady to start its loopback service and temporary database. Each product documents its account and role setup in docs/ACCESS.md. These measurements cover the local server. The live D1 deployments have separate capacity limits.
 
-[Account setup and role matrix](ACCESS.md) · [Implementation](../shared/testing/load.mjs) · [Back to the projects](../README.md)
+[Back to the index](../README.md)
