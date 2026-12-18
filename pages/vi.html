@@ -1,12 +1,533 @@
 <!doctype html>
 <html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anhvu1107</title>
-<link rel="canonical" href="https://anhvu-fullstack.chatgpt-busi-6836.chatgpt.site/vi.html">
-<meta http-equiv="refresh" content="0;url=https://anhvu-fullstack.chatgpt-busi-6836.chatgpt.site/vi.html">
-<style>body{max-width:36rem;padding:12vh 6%;margin:auto;font:1rem/1.5 system-ui;color:#171b23;background:#fafaf8}a{display:inline-block;padding:.7rem 1rem;background:#2446ca;color:white;border-radius:.5rem;font-weight:600}</style>
-</head>
-<body><main><p>Đang mở bản trực tuyến.</p><a href="https://anhvu-fullstack.chatgpt-busi-6836.chatgpt.site/vi.html">Mở ứng dụng</a></main></body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Anhvu1107</title>
+    <meta
+      name="description"
+      content="Mười ứng dụng của Anhvu1107. Xem mã nguồn và hướng dẫn chạy từng sản phẩm trên máy."
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%232e48ee'/%3E%3Cpath d='M7 24l9-17 9 17' stroke='white' fill='none' stroke-width='4'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header>
+      <a href="#top" id="top"
+        ><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="currentColor" />
+          <path
+            d="M8 27l10-19 10 19M13 20h9"
+            stroke="white"
+            fill="none"
+            stroke-width="3.4"
+          />
+        </svg>
+        Anhvu1107</a
+      >
+      <div class="links">
+        <a class="lang" hreflang="en" href="./index.html">English</a
+        ><a href="https://github.com/Anhvu1107">GitHub</a>
+      </div>
+    </header>
+    <main>
+      <nav aria-label="Lọc dự án">
+        <button aria-pressed="true">Tất cả</button
+        ><button aria-pressed="false">Vận hành</button
+        ><button aria-pressed="false">Giao dịch</button
+        ><button aria-pressed="false">Kế hoạch</button
+        ><button aria-pressed="false">Công cụ</button
+        ><output aria-live="polite">10 dự án</output>
+      </nav>
+      <div class="grid">
+        <article data-group="Vận hành" id="wayline-dispatch">
+          <a
+            data-port="4102" href="https://github.com/Anhvu1107/wayline-dispatch#run-locally"
+            class="image"
+            aria-label="Cách chạy Wayline"
+            ><img
+              width="1360"
+              height="900"
+              src="./shots/wayline-dispatch.png"
+              alt="Wayline trên máy tính"
+          /></a>
+          <div class="code">01 &nbsp; / &nbsp; Điều phối giao hàng</div>
+          <div class="heading">
+            <h2>Wayline</h2>
+            <div class="actions">
+              <a href="https://github.com/Anhvu1107/wayline-dispatch"
+                >Mã nguồn</a
+              ><a
+                class="launch"
+                data-port="4102" href="https://github.com/Anhvu1107/wayline-dispatch#run-locally"
+                >Cách chạy</a
+              >
+            </div>
+          </div>
+          <p>
+            Sắp xếp tối đa chín điểm giao, so sánh quãng đường và xuất lịch
+            trình từng chặng.
+          </p>
+          <div class="tags">
+            <span>Quy hoạch động</span><span>Bản đồ SVG</span>
+          </div>
+          <details>
+            <summary>Cách thử và ghi chú kỹ thuật</summary>
+            <p class="try">
+              Đặt giờ đi lúc 23:59, bấm Optimize route và xem thời điểm về kho
+              vào ngày hôm sau.
+            </p>
+            <p>
+              Thuật toán Held–Karp ghi nhớ đường đi ngắn nhất theo điểm hiện tại
+              và tập điểm còn lại. Độ dài tuyến bao gồm chặng về kho trên bản đồ
+              mô phỏng.
+            </p>
+            <a href="https://github.com/Anhvu1107/wayline-dispatch"
+              >Xem mã nguồn</a
+            >
+          </details>
+        </article>
+        <article data-group="Giao dịch" id="seatline-booking">
+          <a
+            data-port="4101" href="https://github.com/Anhvu1107/seatline-booking#run-locally"
+            class="image"
+            aria-label="Cách chạy Seatline"
+            ><img
+              width="1360"
+              height="900"
+              src="./shots/seatline-booking.png"
+              alt="Seatline trên máy tính"
+          /></a>
+          <div class="code">02 &nbsp; / &nbsp; Đặt vé xem phim</div>
+          <div class="heading">
+            <h2>Seatline</h2>
+            <div class="actions">
+              <a href="https://github.com/Anhvu1107/seatline-booking"
+                >Mã nguồn</a
+              ><a
+                class="launch"
+                data-port="4101" href="https://github.com/Anhvu1107/seatline-booking#run-locally"
+                >Cách chạy</a
+              >
+            </div>
+          </div>
+          <p>
+            Chọn ghế liền nhau theo suất chiếu, tải biên nhận và hủy từng lượt
+            đặt.
+          </p>
+          <div class="tags">
+            <span>Giao dịch đồng thời</span><span>SQLite</span>
+          </div>
+          <details>
+            <summary>Cách thử và ghi chú kỹ thuật</summary>
+            <p class="try">
+              Mở hai thẻ, chọn cùng nhóm ghế và đặt ở thẻ thứ nhất. Kiểm tra
+              cảnh báo ở thẻ còn lại rồi đổi suất.
+            </p>
+            <p>
+              Khóa chính kết hợp suất chiếu với mã ghế giúp tránh bán trùng. Nếu
+              một ghế vừa được bán, người đặt phải xem lại toàn bộ nhóm trước
+              khi xác nhận.
+            </p>
+            <a href="https://github.com/Anhvu1107/seatline-booking"
+              >Xem mã nguồn</a
+            >
+          </details>
+        </article>
+        <article data-group="Vận hành" id="frostline-monitor">
+          <a
+            data-port="4104" href="https://github.com/Anhvu1107/frostline-monitor#run-locally"
+            class="image"
+            aria-label="Cách chạy Frostline"
+            ><img
+              loading="lazy"
+              width="1360"
+              height="900"
+              src="./shots/frostline-monitor.png"
+              alt="Frostline trên máy tính"
+          /></a>
+          <div class="code">03 &nbsp; / &nbsp; Giám sát kho lạnh</div>
+          <div class="heading">
+            <h2>Frostline</h2>
+            <div class="actions">
+              <a href="https://github.com/Anhvu1107/frostline-monitor"
+                >Mã nguồn</a
+              ><a
+                class="launch"
+                data-port="4104" href="https://github.com/Anhvu1107/frostline-monitor#run-locally"
+                >Cách chạy</a
+              >
+            </div>
+          </div>
+          <p>
+            Theo dõi nhiệt độ ba khu vực, mô phỏng sự cố và xem quá trình phục
+            hồi.
+          </p>
+          <div class="tags">
+            <span>Chuỗi thời gian</span><span>Máy trạng thái</span>
+          </div>
+          <details>
+            <summary>Cách thử và ghi chú kỹ thuật</summary>
+            <p class="try">
+              Chọn Packing B, bấm Run scenario rồi kiểm tra sự cố kéo dài 15
+              phút trong nhật ký.
+            </p>
+            <p>
+              Hai mẫu liên tiếp trên 6°C mở cảnh báo. Hai mẫu từ 5°C trở xuống
+              đóng cảnh báo. Việc nhân viên xác nhận đã xem được ghi riêng.
+            </p>
+            <a href="https://github.com/Anhvu1107/frostline-monitor"
+              >Xem mã nguồn</a
+            >
+          </details>
+        </article>
+        <article data-group="Kế hoạch" id="tracepath-planner">
+          <a
+            data-port="4110" href="https://github.com/Anhvu1107/tracepath-planner#run-locally"
+            class="image"
+            aria-label="Cách chạy Tracepath"
+            ><img
+              loading="lazy"
+              width="1360"
+              height="900"
+              src="./shots/tracepath-planner.png"
+              alt="Tracepath trên máy tính"
+          /></a>
+          <div class="code">04 &nbsp; / &nbsp; Tiến độ dự án</div>
+          <div class="heading">
+            <h2>Tracepath</h2>
+            <div class="actions">
+              <a
+                href="https://github.com/Anhvu1107/tracepath-planner"
+                >Mã nguồn</a
+              ><a
+                class="launch"
+                data-port="4110" href="https://github.com/Anhvu1107/tracepath-planner#run-locally"
+                >Cách chạy</a
+              >
+            </div>
+          </div>
+          <p>
+            Thay đổi thời lượng công việc, xem ngày hoàn thành dự kiến và phát
+            hiện phụ thuộc vòng.
+          </p>
+          <div class="tags">
+            <span>Đường găng</span><span>Phát hiện chu trình</span>
+          </div>
+          <details>
+            <summary>Cách thử và ghi chú kỹ thuật</summary>
+            <p class="try">
+              Tăng UI implementation từ 6 lên 8 ngày. Thử chọn Release làm công
+              việc tiền nhiệm và xem cảnh báo.
+            </p>
+            <p>
+              Duyệt đồ thị theo hai chiều cho biết ngày bắt đầu sớm nhất và muộn
+              nhất. Công việc không có thời gian dự phòng nằm trên đường găng.
+            </p>
+            <a
+              href="https://github.com/Anhvu1107/tracepath-planner"
+              >Xem mã nguồn</a
+            >
+          </details>
+        </article>
+        <article data-group="Giao dịch" id="clearsheet-reconcile">
+          <a
+            data-port="4103" href="https://github.com/Anhvu1107/clearsheet-reconcile#run-locally"
+            class="image"
+            aria-label="Cách chạy Clearsheet"
+            ><img
+              loading="lazy"
+              width="1360"
+              height="900"
+              src="./shots/clearsheet-reconcile.png"
+              alt="Clearsheet trên máy tính"
+          /></a>
+          <div class="code">05 &nbsp; / &nbsp; Đối soát thanh toán</div>
+          <div class="heading">
+            <h2>Clearsheet</h2>
+            <div class="actions">
+              <a href="https://github.com/Anhvu1107/clearsheet-reconcile"
+                >Mã nguồn</a
+              ><a
+                class="launch"
+                data-port="4103" href="https://github.com/Anhvu1107/clearsheet-reconcile#run-locally"
+                >Cách chạy</a
+              >
+            </div>
+          </div>
+          <p>
+            Nhập CSV, xem trước tổng tiền và kiểm tra những giao dịch cần đối
+            chiếu thủ công.
+          </p>
+          <div class="tags"><span>Xử lý CSV</span><span>Số nguyên</span></div>
+          <details>
+            <summary>Cách thử và ghi chú kỹ thuật</summary>
+            <p class="try">
+              Bấm Auto-match, tìm BNK-903 rồi so sánh hai hóa đơn có cùng số
+              tiền.
+            </p>
+            <p>
+              Hệ thống lưu tiền bằng số nguyên theo cent. Chỉ các khoản có mã
+              tham chiếu và số tiền trùng khớp duy nhất mới được tự động gắn với
+              hóa đơn.
+            </p>
+            <a href="https://github.com/Anhvu1107/clearsheet-reconcile"
+              >Xem mã nguồn</a
+            >
+          </details>
+        </article>
+        <article data-group="Công cụ" id="switchyard-flags">
+          <a
+            data-port="4106" href="https://github.com/Anhvu1107/switchyard-flags#run-locally"
+            class="image"
+            aria-label="Cách chạy Switchyard"
+            ><img
+              loading="lazy"
+              width="1360"
+              height="900"
+              src="./shots/switchyard-flags.png"
+              alt="Switchyard trên máy tính"
+          /></a>
+          <div class="code">06 &nbsp; / &nbsp; Phát hành tính năng</div>
+          <div class="heading">
+            <h2>Switchyard</h2>
+            <div class="actions">
+              <a
+                href="https://github.com/Anhvu1107/switchyard-flags"
+                >Mã nguồn</a
+              ><a
+                class="launch"
+                data-port="4106" href="https://github.com/Anhvu1107/switchyard-flags#run-locally"
+                >Cách chạy</a
+              >
+            </div>
+          </div>
+          <p>
+            Dự báo nhóm người dùng được bật tính năng, phát hành thay đổi và
+            khôi phục quy tắc cũ.
+          </p>
+          <div class="tags">
+            <span>Hàm băm ổn định</span><span>API tra cứu</span>
+          </div>
+          <details>
+            <summary>Cách thử và ghi chú kỹ thuật</summary>
+            <p class="try">
+              Tăng smart-search lên 75%, xem số người vào và ra khỏi nhóm, sau
+              đó bấm Publish changes.
+            </p>
+            <p>
+              Mỗi cặp mã người dùng và tính năng được gán một vị trí cố định
+              trong 10.000 nhóm. Khi tăng tỷ lệ triển khai, những người đang sử
+              dụng vẫn được giữ lại.
+            </p>
+            <a
+              href="https://github.com/Anhvu1107/switchyard-flags"
+              >Xem mã nguồn</a
+            >
+          </details>
+        </article>
+        <article data-group="Vận hành" id="lotwise-inventory">
+          <a
+            data-port="4107" href="https://github.com/Anhvu1107/lotwise-inventory#run-locally"
+            class="image"
+            aria-label="Cách chạy Lotwise"
+            ><img
+              loading="lazy"
+              width="1360"
+              height="900"
+              src="./shots/lotwise-inventory.png"
+              alt="Lotwise trên máy tính"
+          /></a>
+          <div class="code">07 &nbsp; / &nbsp; Quản lý tồn kho</div>
+          <div class="heading">
+            <h2>Lotwise</h2>
+            <div class="actions">
+              <a href="https://github.com/Anhvu1107/lotwise-inventory"
+                >Mã nguồn</a
+              ><a
+                class="launch"
+                data-port="4107" href="https://github.com/Anhvu1107/lotwise-inventory#run-locally"
+                >Cách chạy</a
+              >
+            </div>
+          </div>
+          <p>
+            Xuất hàng theo hạn dùng, cách ly lô cần kiểm tra và truy vết từng
+            lần xuất.
+          </p>
+          <div class="tags">
+            <span>Xuất theo hạn dùng</span><span>Nhật ký lô</span>
+          </div>
+          <details>
+            <summary>Cách thử và ghi chú kỹ thuật</summary>
+            <p class="try">
+              Tạm giữ ES-18, kiểm tra phương án xuất 25 đơn vị rồi giải phóng lô
+              và so sánh kết quả.
+            </p>
+            <p>
+              Máy chủ tính lại danh sách lấy hàng trước khi ghi. Nếu không đủ
+              hàng hợp lệ, toàn bộ yêu cầu bị từ chối và số lượng từng lô được
+              giữ nguyên.
+            </p>
+            <a href="https://github.com/Anhvu1107/lotwise-inventory"
+              >Xem mã nguồn</a
+            >
+          </details>
+        </article>
+        <article data-group="Kế hoạch" id="shiftweave-roster">
+          <a
+            data-port="4105" href="https://github.com/Anhvu1107/shiftweave-roster#run-locally"
+            class="image"
+            aria-label="Cách chạy Shiftweave"
+            ><img
+              loading="lazy"
+              width="1360"
+              height="900"
+              src="./shots/shiftweave-roster.png"
+              alt="Shiftweave trên máy tính"
+          /></a>
+          <div class="code">08 &nbsp; / &nbsp; Xếp ca nhân viên</div>
+          <div class="heading">
+            <h2>Shiftweave</h2>
+            <div class="actions">
+              <a href="https://github.com/Anhvu1107/shiftweave-roster"
+                >Mã nguồn</a
+              ><a
+                class="launch"
+                data-port="4105" href="https://github.com/Anhvu1107/shiftweave-roster#run-locally"
+                >Cách chạy</a
+              >
+            </div>
+          </div>
+          <p>
+            Lập lịch theo tuần, bảo vệ ngày nghỉ phép và tìm ca còn thiếu nhân
+            sự.
+          </p>
+          <div class="tags">
+            <span>Ràng buộc lịch</span><span>Xuất CSV</span>
+          </div>
+          <details>
+            <summary>Cách thử và ghi chú kỹ thuật</summary>
+            <p class="try">
+              Đặt một ngày thành Leave, chọn Fill gaps và kiểm tra ngày đó trong
+              file CSV.
+            </p>
+            <p>
+              Bộ xếp lịch thử ca ít người phù hợp trước rồi quay lui nếu gặp bế
+              tắc. Thuật toán dừng sau tối đa 2.500 bước tìm kiếm và giữ phương
+              án tốt nhất đã tìm được.
+            </p>
+            <a href="https://github.com/Anhvu1107/shiftweave-roster"
+              >Xem mã nguồn</a
+            >
+          </details>
+        </article>
+        <article data-group="Công cụ" id="inkpair-studio">
+          <a
+            data-port="4108" href="https://github.com/Anhvu1107/inkpair-studio#run-locally"
+            class="image"
+            aria-label="Cách chạy Inkpair"
+            ><img
+              loading="lazy"
+              width="1360"
+              height="900"
+              src="./shots/inkpair-studio.png"
+              alt="Inkpair trên máy tính"
+          /></a>
+          <div class="code">09 &nbsp; / &nbsp; Độ tương phản màu</div>
+          <div class="heading">
+            <h2>Inkpair</h2>
+            <div class="actions">
+              <a
+                href="https://github.com/Anhvu1107/inkpair-studio"
+                >Mã nguồn</a
+              ><a
+                class="launch"
+                data-port="4108" href="https://github.com/Anhvu1107/inkpair-studio#run-locally"
+                >Cách chạy</a
+              >
+            </div>
+          </div>
+          <p>
+            Kiểm tra màu chữ trên nền, nhận gợi ý chỉnh màu và xuất biến CSS.
+          </p>
+          <div class="tags"><span>sRGB</span><span>Biến màu CSS</span></div>
+          <details>
+            <summary>Cách thử và ghi chú kỹ thuật</summary>
+            <p class="try">
+              Dùng Fix contrast, thay đoạn văn mẫu và sao chép đường dẫn để chia
+              sẻ cặp màu.
+            </p>
+            <p>
+              Ứng dụng chuyển sRGB sang giá trị tuyến tính để tính độ chói tương
+              đối. Màu gợi ý chỉ được chấp nhận khi tỷ lệ thực đạt ngưỡng 4,5
+              trên 1.
+            </p>
+            <a
+              href="https://github.com/Anhvu1107/inkpair-studio"
+              >Xem mã nguồn</a
+            >
+          </details>
+        </article>
+        <article data-group="Kế hoạch" id="floorvote-ranked">
+          <a
+            data-port="4109" href="https://github.com/Anhvu1107/floorvote-ranked#run-locally"
+            class="image"
+            aria-label="Cách chạy Floorvote"
+            ><img
+              loading="lazy"
+              width="1360"
+              height="900"
+              src="./shots/floorvote-ranked.png"
+              alt="Floorvote trên máy tính"
+          /></a>
+          <div class="code">10 &nbsp; / &nbsp; Bình chọn theo thứ tự</div>
+          <div class="heading">
+            <h2>Floorvote</h2>
+            <div class="actions">
+              <a
+                href="https://github.com/Anhvu1107/floorvote-ranked"
+                >Mã nguồn</a
+              ><a
+                class="launch"
+                data-port="4109" href="https://github.com/Anhvu1107/floorvote-ranked#run-locally"
+                >Cách chạy</a
+              >
+            </div>
+          </div>
+          <p>
+            Xếp hạng chủ đề và xem từng lá phiếu được chuyển đi đâu khi một lựa
+            chọn bị loại.
+          </p>
+          <div class="tags"><span>Loại dần</span><span>Xử lý hòa</span></div>
+          <details>
+            <summary>Cách thử và ghi chú kỹ thuật</summary>
+            <p class="try">
+              Mở Round 2. Đối chiếu sáu phiếu được chuyển với số phiếu nhận thêm
+              và số phiếu hết lựa chọn.
+            </p>
+            <p>
+              Mỗi phiếu thuộc về lựa chọn còn lại được ưu tiên nhất. Phiếu hết
+              lựa chọn không tham gia tính đa số. Quá trình dừng nếu nhiều ứng
+              viên cùng đứng cuối.
+            </p>
+            <a
+              href="https://github.com/Anhvu1107/floorvote-ranked"
+              >Xem mã nguồn</a
+            >
+          </details>
+        </article>
+      </div>
+    </main>
+    <footer>
+      <a href="https://github.com/Anhvu1107/fullstack-showcase/blob/main/docs/LOAD.md">Kiểm thử tải</a>
+      <a href="https://github.com/Anhvu1107">github.com/Anhvu1107</a
+      ><a href="#top">Đầu trang</a>
+    </footer>
+    <script src="filter.js"></script>
+  </body>
 </html>

@@ -1,6 +1,6 @@
 # Access and performance across ten apps
 
-These are measurements from local Fastify processes with file-backed SQLite and synthetic data. Click a project for its exact workload, reproducible commands and raw JSON.
+These are historical measurements from before email registration was added. Results come from local Fastify processes with file-backed SQLite and synthetic data. Click a project for its exact workload, reproducible commands and raw JSON.
 
 **460,584 measured requests** included 440,537 HTTP 200 responses, 16,297 expected 401/403 responses and 3,750 expected version conflicts. All checks passed. The applications committed 6,444 changes across 20 isolated databases.
 
@@ -28,6 +28,6 @@ The ten apps were exercised individually. This is a reproducible local integrati
 
 ## Reproduce
 
-Open a repository from the table. Install Node.js 24.2 or later and run npm ci at its root. Run npm run test:smoke, npm run test:load or npm run test:steady to start its loopback service and temporary database. Each product documents its account and role setup in docs/ACCESS.md. These measurements cover the local server. The live D1 deployments have separate capacity limits.
+Open a repository from the table. Install Node.js 24.2 or later and run npm ci at its root. Run npm run test:smoke, npm run test:load or npm run test:steady to start its loopback service and temporary database. Each product documents its account and role setup in docs/ACCESS.md. These measurements cover the local server. Repeat the test on the target hardware before comparing results with the current version.
 
 [Back to the index](../README.md)

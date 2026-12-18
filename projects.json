@@ -1,72 +1,72 @@
 [
   {
-    "slug": "seatline-booking",
     "name": "Seatline",
-    "url": "https://seatline-booking.chatgpt-busi-6836.chatgpt.site/",
-    "source": "https://github.com/Anhvu1107/seatline-booking",
-    "description": "An interactive cinema seat map with contiguous seat search, atomic reservations and cancellation."
+    "slug": "seatline-booking",
+    "description": "An interactive cinema seat map with contiguous seat search, atomic reservations and cancellation.",
+    "port": 4101,
+    "source": "https://github.com/Anhvu1107/seatline-booking"
   },
   {
-    "slug": "wayline-dispatch",
     "name": "Wayline",
-    "url": "https://wayline-dispatch.chatgpt-busi-6836.chatgpt.site/",
-    "source": "https://github.com/Anhvu1107/wayline-dispatch",
-    "description": "A last-mile route planner with an exact round-trip solver, interactive map and saved dispatch plans."
+    "slug": "wayline-dispatch",
+    "description": "A last-mile route planner with an exact round-trip solver, interactive map and saved dispatch plans.",
+    "port": 4102,
+    "source": "https://github.com/Anhvu1107/wayline-dispatch"
   },
   {
-    "slug": "clearsheet-reconcile",
     "name": "Clearsheet",
-    "url": "https://clearsheet-reconcile.chatgpt-busi-6836.chatgpt.site/",
-    "source": "https://github.com/Anhvu1107/clearsheet-reconcile",
-    "description": "A bank reconciliation workbench with CSV import, conservative matching and manual allocation."
+    "slug": "clearsheet-reconcile",
+    "description": "A bank reconciliation workbench with CSV import, conservative matching and manual allocation.",
+    "port": 4103,
+    "source": "https://github.com/Anhvu1107/clearsheet-reconcile"
   },
   {
-    "slug": "frostline-monitor",
     "name": "Frostline",
-    "url": "https://frostline-monitor.chatgpt-busi-6836.chatgpt.site/",
-    "source": "https://github.com/Anhvu1107/frostline-monitor",
-    "description": "A cold-chain dashboard with sensor ingestion, threshold hysteresis and incident acknowledgment."
+    "slug": "frostline-monitor",
+    "description": "A cold-chain dashboard with sensor ingestion, threshold hysteresis and incident acknowledgment.",
+    "port": 4104,
+    "source": "https://github.com/Anhvu1107/frostline-monitor"
   },
   {
-    "slug": "shiftweave-roster",
     "name": "Shiftweave",
-    "url": "https://shiftweave-roster.chatgpt-busi-6836.chatgpt.site/",
-    "source": "https://github.com/Anhvu1107/shiftweave-roster",
-    "description": "A weekly staff scheduler with shift coverage, rest constraints, automatic assignment and CSV export."
+    "slug": "shiftweave-roster",
+    "description": "A weekly staff scheduler with shift coverage, rest constraints, automatic assignment and CSV export.",
+    "port": 4105,
+    "source": "https://github.com/Anhvu1107/shiftweave-roster"
   },
   {
-    "slug": "switchyard-flags",
     "name": "Switchyard",
-    "url": "https://switchyard-flags.chatgpt-busi-6836.chatgpt.site/",
-    "source": "https://github.com/Anhvu1107/switchyard-flags",
-    "description": "A feature flag console with deterministic rollouts, cohort previews and an evaluation API."
+    "slug": "switchyard-flags",
+    "description": "A feature flag console with deterministic rollouts, cohort previews and an evaluation API.",
+    "port": 4106,
+    "source": "https://github.com/Anhvu1107/switchyard-flags"
   },
   {
-    "slug": "lotwise-inventory",
     "name": "Lotwise",
-    "url": "https://lotwise-inventory.chatgpt-busi-6836.chatgpt.site/",
-    "source": "https://github.com/Anhvu1107/lotwise-inventory",
-    "description": "A perishable inventory system with lot traceability, expiry-aware fulfillment and a stock ledger."
+    "slug": "lotwise-inventory",
+    "description": "A perishable inventory system with lot traceability, expiry-aware fulfillment and a stock ledger.",
+    "port": 4107,
+    "source": "https://github.com/Anhvu1107/lotwise-inventory"
   },
   {
-    "slug": "inkpair-studio",
     "name": "Inkpair",
-    "url": "https://inkpair-studio.chatgpt-busi-6836.chatgpt.site/",
-    "source": "https://github.com/Anhvu1107/inkpair-studio",
-    "description": "A color token studio with live contrast analysis, accessible color suggestions and CSS export."
+    "slug": "inkpair-studio",
+    "description": "A color token studio with live contrast analysis, accessible color suggestions and CSS export.",
+    "port": 4108,
+    "source": "https://github.com/Anhvu1107/inkpair-studio"
   },
   {
-    "slug": "floorvote-ranked",
     "name": "Floorvote",
-    "url": "https://floorvote-ranked.chatgpt-busi-6836.chatgpt.site/",
-    "source": "https://github.com/Anhvu1107/floorvote-ranked",
-    "description": "An interactive ranked-choice ballot with instant-runoff counting, round replay and live results."
+    "slug": "floorvote-ranked",
+    "description": "An interactive ranked-choice ballot with instant-runoff counting, round replay and live results.",
+    "port": 4109,
+    "source": "https://github.com/Anhvu1107/floorvote-ranked"
   },
   {
-    "slug": "tracepath-planner",
     "name": "Tracepath",
-    "url": "https://tracepath-planner.chatgpt-busi-6836.chatgpt.site/",
-    "source": "https://github.com/Anhvu1107/tracepath-planner",
-    "description": "A dependency-aware Gantt planner with cycle detection, critical path analysis and schedule slack."
+    "slug": "tracepath-planner",
+    "description": "A dependency-aware Gantt planner with cycle detection, critical path analysis and schedule slack.",
+    "port": 4110,
+    "source": "https://github.com/Anhvu1107/tracepath-planner"
   }
 ]

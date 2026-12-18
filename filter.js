@@ -22,3 +22,17 @@ if (initialGroup && filtersExist(initialGroup)) buttons[initialGroup].click();
 function filtersExist(index) {
   return Number.isInteger(index) && index > 0 && index < buttons.length;
 }
+
+if (
+  ["localhost", "127.0.0.1"].includes(location.hostname) &&
+  location.port === "4100"
+) {
+  for (const link of document.querySelectorAll("a[data-port]")) {
+    link.href = "http://" + location.hostname + ":" + link.dataset.port + "/";
+    const name = link.closest("article").querySelector("h2").textContent.trim();
+    const action =
+      document.documentElement.lang === "vi" ? "Mở ứng dụng" : "Open app";
+    if (link.classList.contains("launch")) link.textContent = action;
+    else link.setAttribute("aria-label", action + " " + name);
+  }
+}
