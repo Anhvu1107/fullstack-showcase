@@ -4,69 +4,79 @@
     "slug": "seatline-booking",
     "description": "An interactive cinema seat map with contiguous seat search, atomic reservations and cancellation.",
     "port": 4101,
-    "source": "https://github.com/Anhvu1107/seatline-booking"
+    "source": "https://github.com/Anhvu1107/seatline-booking",
+    "overview": "https://anhvu1107.github.io/seatline-booking/"
   },
   {
     "name": "Wayline",
     "slug": "wayline-dispatch",
     "description": "A last-mile route planner with an exact round-trip solver, interactive map and saved dispatch plans.",
     "port": 4102,
-    "source": "https://github.com/Anhvu1107/wayline-dispatch"
+    "source": "https://github.com/Anhvu1107/wayline-dispatch",
+    "overview": "https://anhvu1107.github.io/wayline-dispatch/"
   },
   {
     "name": "Clearsheet",
     "slug": "clearsheet-reconcile",
     "description": "A bank reconciliation workbench with CSV import, conservative matching and manual allocation.",
     "port": 4103,
-    "source": "https://github.com/Anhvu1107/clearsheet-reconcile"
+    "source": "https://github.com/Anhvu1107/clearsheet-reconcile",
+    "overview": "https://anhvu1107.github.io/clearsheet-reconcile/"
   },
   {
     "name": "Frostline",
     "slug": "frostline-monitor",
     "description": "A cold-chain dashboard with sensor ingestion, threshold hysteresis and incident acknowledgment.",
     "port": 4104,
-    "source": "https://github.com/Anhvu1107/frostline-monitor"
+    "source": "https://github.com/Anhvu1107/frostline-monitor",
+    "overview": "https://anhvu1107.github.io/frostline-monitor/"
   },
   {
     "name": "Shiftweave",
     "slug": "shiftweave-roster",
     "description": "A weekly staff scheduler with shift coverage, rest constraints, automatic assignment and CSV export.",
     "port": 4105,
-    "source": "https://github.com/Anhvu1107/shiftweave-roster"
+    "source": "https://github.com/Anhvu1107/shiftweave-roster",
+    "overview": "https://anhvu1107.github.io/shiftweave-roster/"
   },
   {
     "name": "Switchyard",
     "slug": "switchyard-flags",
     "description": "A feature flag console with deterministic rollouts, cohort previews and an evaluation API.",
     "port": 4106,
-    "source": "https://github.com/Anhvu1107/switchyard-flags"
+    "source": "https://github.com/Anhvu1107/switchyard-flags",
+    "overview": "https://anhvu1107.github.io/switchyard-flags/"
   },
   {
     "name": "Lotwise",
     "slug": "lotwise-inventory",
     "description": "A perishable inventory system with lot traceability, expiry-aware fulfillment and a stock ledger.",
     "port": 4107,
-    "source": "https://github.com/Anhvu1107/lotwise-inventory"
+    "source": "https://github.com/Anhvu1107/lotwise-inventory",
+    "overview": "https://anhvu1107.github.io/lotwise-inventory/"
   },
   {
     "name": "Inkpair",
     "slug": "inkpair-studio",
     "description": "A color token studio with live contrast analysis, accessible color suggestions and CSS export.",
     "port": 4108,
-    "source": "https://github.com/Anhvu1107/inkpair-studio"
+    "source": "https://github.com/Anhvu1107/inkpair-studio",
+    "overview": "https://anhvu1107.github.io/inkpair-studio/"
   },
   {
     "name": "Floorvote",
     "slug": "floorvote-ranked",
     "description": "An interactive ranked-choice ballot with instant-runoff counting, round replay and live results.",
     "port": 4109,
-    "source": "https://github.com/Anhvu1107/floorvote-ranked"
+    "source": "https://github.com/Anhvu1107/floorvote-ranked",
+    "overview": "https://anhvu1107.github.io/floorvote-ranked/"
   },
   {
     "name": "Tracepath",
     "slug": "tracepath-planner",
     "description": "A dependency-aware Gantt planner with cycle detection, critical path analysis and schedule slack.",
     "port": 4110,
-    "source": "https://github.com/Anhvu1107/tracepath-planner"
+    "source": "https://github.com/Anhvu1107/tracepath-planner",
+    "overview": "https://anhvu1107.github.io/tracepath-planner/"
   }
 ]

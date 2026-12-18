@@ -28,11 +28,12 @@ if (
   location.port === "4100"
 ) {
   for (const link of document.querySelectorAll("a[data-port]")) {
-    link.href = "http://" + location.hostname + ":" + link.dataset.port + "/";
-    const name = link.closest("article").querySelector("h2").textContent.trim();
-    const action =
-      document.documentElement.lang === "vi" ? "Mở ứng dụng" : "Open app";
-    if (link.classList.contains("launch")) link.textContent = action;
-    else link.setAttribute("aria-label", action + " " + name);
+    link.href =
+      "http://" +
+      location.hostname +
+      ":" +
+      link.dataset.port +
+      "/?lang=" +
+      document.documentElement.lang;
   }
 }
