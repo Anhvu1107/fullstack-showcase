@@ -80,3 +80,23 @@ export function report(s: State) {
   }
   return rounds;
 }
+
+// Validate persisted data before it reaches a view.
+export const savedState = z.object({
+  ballots: z.array(schema.shape.ranking).max(1000),
+});
+
+export function transfers(rounds: Round[], index: number) {
+  if (index === 0) return [];
+  const previous = rounds[index - 1],
+    current = rounds[index];
+  const result = titles.map((name, id) => ({
+    name,
+    gain: current.counts[id] - previous.counts[id],
+  }));
+  result.push({
+    name: "Exhausted",
+    gain: current.exhausted - previous.exhausted,
+  });
+  return result.filter((r) => r.gain > 0);
+}

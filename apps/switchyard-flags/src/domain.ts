@@ -46,3 +46,22 @@ export const report = (s: State) =>
     flag: f.key,
     exposurePercent: f.enabled ? f.percent : 0,
   }));
+
+// Validate persisted data before it reaches a view.
+export const savedState = z.object({
+  flags: z.array(flag).min(1),
+  changes: z.array(z.object({ version: z.int(), flag })),
+});
+
+export function impact(before: Flag, after: Flag) {
+  const counts = { enter: 0, exit: 0, retained: 0 };
+  for (let i = 0; i < 200; i++) {
+    const id = "guest-" + i;
+    const old = evaluate(before, id).enabled,
+      next = evaluate(after, id).enabled;
+    if (old && next) counts.retained++;
+    else if (next) counts.enter++;
+    else if (old) counts.exit++;
+  }
+  return counts;
+}

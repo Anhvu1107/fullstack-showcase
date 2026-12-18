@@ -68,3 +68,18 @@ export function apply(
 }
 export const report = (s: State) =>
   s.library.map((p) => ({ ...p, ratio: ratio(p), normalAA: ratio(p) >= 4.5 }));
+
+// Validate persisted data before it reaches a view.
+export const savedState = z.object({ library: z.array(pair).max(30) });
+
+export function normalizeHex(input: string) {
+  const raw = input.trim().replace(/^#/, "").toLowerCase();
+  if (!/^(?:[a-f0-9]{3}|[a-f0-9]{6})$/.test(raw)) return null;
+  return "#" + (raw.length === 3 ? [...raw].map((c) => c + c).join("") : raw);
+}
+export function fromHash(hash: string): Pair | null {
+  const parts = hash.replace(/^#/, "").split("-");
+  if (parts.length !== 2) return null;
+  const [fg, bg] = parts.map(normalizeHex);
+  return fg && bg ? { fg, bg } : null;
+}

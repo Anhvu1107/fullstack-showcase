@@ -2,6 +2,15 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 const markup = readFileSync("index.html", "utf8");
+test("Vietnamese and English guides cover the same demos and source links", () => {
+  const vi = readFileSync("vi.html", "utf8");
+  assert.ok(vi.includes('lang="vi"'));
+  const targets = (s) =>
+    [...s.matchAll(/href="(https:[^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(targets(vi), targets(markup));
+  for (const file of [markup, vi])
+    assert.equal(file.match(/class="try"/g).length, 10);
+});
 test("ten unique projects have local screenshots and links", () => {
   const projects = Array.from(
     markup.matchAll(

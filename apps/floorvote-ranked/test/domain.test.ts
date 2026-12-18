@@ -16,3 +16,23 @@ test("a tied minimum stops counting without an arbitrary choice", () => {
 });
 test("a strict majority ends counting immediately", () =>
   assert.equal(d.report({ ballots: [[1], [1], [2]] }).length, 1));
+
+test("stored snapshots reject malformed state", () => {
+  assert.ok(d.savedState.safeParse(d.initial).success);
+  assert.equal(d.savedState.safeParse({}).success, false);
+});
+
+test("every eliminated vote is explained by a transfer or exhaustion", () => {
+  const rounds = d.report(d.initial);
+  for (let i = 1; i < rounds.length; i++) {
+    const previous = rounds[i - 1];
+    assert.equal(
+      d.transfers(rounds, i).reduce((sum, t) => sum + t.gain, 0),
+      previous.counts[previous.eliminated!],
+    );
+  }
+  assert.equal(
+    d.transfers(rounds, 1).find((x) => x.name === "Exhausted")?.gain,
+    1,
+  );
+});

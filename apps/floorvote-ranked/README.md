@@ -6,9 +6,9 @@ An interactive ranked-choice ballot with instant-runoff counting, round replay a
 
 ![Floorvote running with sample data](docs/preview.png)
 
-## Try it
+## Explain every transferred vote
 
-Replay the first three rounds. Move a topic up, submit a ballot and inspect the updated transfers. Open two tabs to see saved changes.
+Choose Round 2. Of the six Open hardware votes, three transfer to Creative coding, two to Edge computing and one is exhausted. Try a top-two ballot to see partial rankings in practice.
 
 The GitHub Pages demo stores sample data in your browser. Use **Reset demo** to restore the starting state. Run the server below to try the API and SQLite persistence.
 
@@ -16,7 +16,13 @@ The GitHub Pages demo stores sample data in your browser. Use **Reset demo** to 
 
 Each ballot counts toward its first active choice. A strict majority of active ballots wins. Otherwise the lowest candidate drops out. Exhausted ballots stop contributing to the denominator. A tie for last pauses the count.
 
-This educational poll accepts multiple sample submissions and exposes anonymous rankings. It includes no voter identity, secrecy or election integrity controls. The UI ranks all four choices. The API also accepts partial ballots.
+This educational poll accepts multiple sample submissions and exposes anonymous rankings. It includes no voter identity, secrecy or election integrity controls. The UI and API both accept partial rankings.
+
+### Engineering notes
+
+After each elimination, the new counts are compared with the preceding round. The transfer amounts plus newly exhausted ballots must equal the prior count for the eliminated option.
+
+A tie at the bottom pauses the result. There is no automatic tie breaker or voter identity check. Use this as a voting-method explainer only.
 
 ## Run locally
 
@@ -54,9 +60,29 @@ Send the following JSON to `POST /api/election` with `Content-Type: application/
 }
 ```
 
-[Fastify](src/server.ts) validates input with Zod. Each write acquires a SQLite writer lock before checking the version. Malformed commands return 400, stale writes return 409 and rejected business rules return 422. A failure leaves the current revision intact.
+[Fastify](../../shared/service.ts) validates input with Zod. Each write acquires a SQLite writer lock before checking the version. Malformed commands return 400, stale writes return 409 and rejected business rules return 422. A failure leaves the current revision intact.
 
 [React](src/App.tsx) shares the TypeScript rules with the server. The connected UI checks for changes every five seconds while visible. The standalone browser demo uses local storage and cannot provide SQLite transaction guarantees.
+
+### Another scenario
+
+The ranking is a list of unique candidate indices in preference order. Only ranked options may receive this ballot.
+
+```json
+{
+  "type": "vote",
+  "ranking": [
+    2,
+    0
+  ]
+}
+```
+
+### Lost responses and concurrent edits
+
+The [browser client](../../shared/workspace.ts) attaches an `Idempotency-Key` to a write. The server stores a fingerprint of the parsed payload and its committed version in the same transaction as the state. If the HTTP response disappears, the client retries once with the original key and payload. A replay returns the **latest** state plus `Idempotency-Replayed: true` and the original `Committed-Version`. Reusing a key with a different command returns 409. A rejected operation consumes no key.
+
+For a manual check, send the first POST twice with the same version and `Idempotency-Key: test-run-001`. Inspect `GET /api/election/history` and verify that the command appears once. When sending a new edit, use a fresh key and the latest version.
 
 ## Verification
 
@@ -67,7 +93,9 @@ npx playwright-core install chromium
 npm run test:browser
 ```
 
-The tests exercise the domain rules, competing updates, rollback and reopening a file-backed database. The browser check starts a temporary server and exercises the built UI at 1360 and 390 pixels. Use `npm run dev:demo` to iterate on the standalone version.
+The tests exercise the domain rules, competing updates, rollback and reopening a file-backed database. The browser check starts a temporary server and exercises the built UI at 1360 and 390 pixels. The connected check deliberately drops a successful POST response and verifies a single replay. The demo check corrupts one storage entry, reloads, then verifies that recovery preserves unrelated browser data.
+
+Run `npm run demo` to produce `demo-dist/` independently of the connected build in `dist/`. Set `TEST_DEMO=1` when running `npm run test:browser` against the standalone build. Use `npm run dev:demo` for development. On browsers with the Web Locks API, tabs serialize local writes. Other browsers rely on a best-effort revision check.
 
 ## Scope
 

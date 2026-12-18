@@ -141,3 +141,45 @@ input::-webkit-color-swatch {
     font-size: 1.45rem;
   }
 }
+
+.controls > div {
+  min-width: 0;
+}
+.hex {
+  width: 100%;
+  padding: 7px 10px;
+  text-transform: uppercase;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+}
+.hex[aria-invalid="true"] {
+  border-color: #af361f;
+}
+.controls button {
+  top: 46%;
+}
+summary {
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+textarea {
+  margin-top: 10px;
+  resize: vertical;
+}
+article {
+  min-width: 0;
+}
+article p {
+  overflow-wrap: anywhere;
+}
+article h1 {
+  font-size: clamp(2.9rem, 7.4vw, 7.4rem);
+}
+[role="alert"] {
+  color: #ae352c;
+  font-size: 0.85rem;
+}
+aside.toast {
+  color: white;
+}

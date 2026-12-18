@@ -6,9 +6,9 @@ A color token studio with live contrast analysis, accessible color suggestions a
 
 ![Inkpair running with sample data](docs/preview.png)
 
-## Try it
+## Check the exact colors in a design
 
-Select **Fix contrast** and compare the new text color against the original. Save a pair, swap colors or export the current foreground and background as CSS variables.
+Enter #000 and #fff into the HEX fields. The result should read 21.00:1. Customize the preview text, save a pair and copy the address to share the two colors.
 
 The GitHub Pages demo stores sample data in your browser. Use **Reset demo** to restore the starting state. Run the server below to try the API and SQLite persistence.
 
@@ -17,6 +17,12 @@ The GitHub Pages demo stores sample data in your browser. Use **Reset demo** to 
 The checker converts sRGB channels into linear light, then calculates relative luminance. A suggestion blends the foreground toward black or white until the quantized color passes 4.5:1. Pass indicators use unrounded values.
 
 The checker models solid, opaque sRGB colors. The suggestion minimizes the interpolation step on two paths, without claiming perceptual optimality. Typography and interaction still require manual review.
+
+### Engineering notes
+
+Short and six-digit HEX values normalize to the same form. Invalid values stay outside the saved library. The display truncates to two decimals to avoid rounding a failing contrast value up to the threshold.
+
+Only the foreground and background travel in the URL fragment. The sample text and saved library stay local. A solid-color contrast measurement does not certify an entire interface.
 
 ## Run locally
 
@@ -57,9 +63,29 @@ Send the following JSON to `POST /api/palettes` with `Content-Type: application/
 }
 ```
 
-[Fastify](src/server.ts) validates input with Zod. Each write acquires a SQLite writer lock before checking the version. Malformed commands return 400, stale writes return 409 and rejected business rules return 422. A failure leaves the current revision intact.
+[Fastify](../../shared/service.ts) validates input with Zod. Each write acquires a SQLite writer lock before checking the version. Malformed commands return 400, stale writes return 409 and rejected business rules return 422. A failure leaves the current revision intact.
 
 [React](src/App.tsx) shares the TypeScript rules with the server. The connected UI checks for changes every five seconds while visible. The standalone browser demo uses local storage and cannot provide SQLite transaction guarantees.
+
+### Another scenario
+
+The write API accepts normalized six-digit values. Duplicate pairs are compared without regard to letter case.
+
+```json
+{
+  "type": "save",
+  "pair": {
+    "fg": "#000000",
+    "bg": "#ffffff"
+  }
+}
+```
+
+### Lost responses and concurrent edits
+
+The [browser client](../../shared/workspace.ts) attaches an `Idempotency-Key` to a write. The server stores a fingerprint of the parsed payload and its committed version in the same transaction as the state. If the HTTP response disappears, the client retries once with the original key and payload. A replay returns the **latest** state plus `Idempotency-Replayed: true` and the original `Committed-Version`. Reusing a key with a different command returns 409. A rejected operation consumes no key.
+
+For a manual check, send the first POST twice with the same version and `Idempotency-Key: test-run-001`. Inspect `GET /api/palettes/history` and verify that the command appears once. When sending a new edit, use a fresh key and the latest version.
 
 ## Verification
 
@@ -70,7 +96,9 @@ npx playwright-core install chromium
 npm run test:browser
 ```
 
-The tests exercise the domain rules, competing updates, rollback and reopening a file-backed database. The browser check starts a temporary server and exercises the built UI at 1360 and 390 pixels. Use `npm run dev:demo` to iterate on the standalone version.
+The tests exercise the domain rules, competing updates, rollback and reopening a file-backed database. The browser check starts a temporary server and exercises the built UI at 1360 and 390 pixels. The connected check deliberately drops a successful POST response and verifies a single replay. The demo check corrupts one storage entry, reloads, then verifies that recovery preserves unrelated browser data.
+
+Run `npm run demo` to produce `demo-dist/` independently of the connected build in `dist/`. Set `TEST_DEMO=1` when running `npm run test:browser` against the standalone build. Use `npm run dev:demo` for development. On browsers with the Web Locks API, tabs serialize local writes. Other browsers rely on a best-effort revision check.
 
 ## Scope
 

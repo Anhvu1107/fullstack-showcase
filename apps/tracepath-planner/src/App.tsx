@@ -2,15 +2,17 @@ import type { Props } from "./main";
 
 import { useState } from "react";
 import { ChartGantt, Plus, ArrowRight, Clock } from "lucide-react";
-import { report, type Task } from "./domain";
+import { forecast, report, type Task } from "./domain";
 function Editor({
   task,
   state,
   send,
   onSave,
+  saving,
 }: Props & { task: Task; onSave: () => void }) {
   const [draft, edit] = useState(task);
   const [days, change] = useState(String(task.days));
+  const estimate = forecast(state, { ...draft, days: +days });
   return (
     <form
       className="panel stack"
@@ -65,15 +67,33 @@ function Editor({
             </label>
           ))}
       </div>
-      <button className="primary">
+      <section className="impact" role="status">
+        {estimate.ok ? (
+          <>
+            <b>Projected finish · Day {estimate.duration}</b>
+            <p>
+              {estimate.delta
+                ? (estimate.delta > 0 ? "+" : "") + estimate.delta + " days"
+                : "No change to release"}
+            </p>
+            {!!estimate.moved.length && (
+              <small>Start shifts · {estimate.moved.join(", ")}</small>
+            )}
+          </>
+        ) : (
+          <b>{estimate.reason}</b>
+        )}
+      </section>
+      <button className="primary" disabled={saving || !estimate.ok}>
         Save task <ArrowRight />
       </button>
     </form>
   );
 }
-export default function App({ state, send }: Props) {
+export default function App({ state, send, saving }: Props) {
   const [id, set] = useState(4);
   const plan = report(state);
+  const [detail, zoom] = useState(false);
   const task = state.tasks.find((t) => t.id === id) ?? {
     id: state.tasks.length + 1,
     title: "",
@@ -113,13 +133,24 @@ export default function App({ state, send }: Props) {
               <span className="pill slack">Has slack</span>
             </div>
           </div>
-          <div className="scroll">
+          <button
+            className="zoom"
+            aria-pressed={detail}
+            onClick={() => zoom(!detail)}
+          >
+            {detail ? "Fit timeline" : "Expand daily view"}
+          </button>
+          <div className={detail ? "scroll" : "scroll compact"}>
             <div
               className="chart"
               style={{ minWidth: Math.max(550, plan.duration * 25 + 210) }}
             >
               <div className="line head">
                 <span>Activity</span>
+                <div className="overview">
+                  <small>Day 1</small>
+                  <small>Day {plan.duration}</small>
+                </div>
                 <div className="scale">
                   {Array.from({ length: plan.duration }, (_, i) => (
                     <small key={i}>{i + 1}</small>
@@ -134,7 +165,12 @@ export default function App({ state, send }: Props) {
                   aria-pressed={t.id === id}
                   onClick={() => set(t.id)}
                 >
-                  <span>{t.title}</span>
+                  <span>
+                    {t.title}
+                    <small className="timing">
+                      Days {t.start + 1}–{t.start + t.days}
+                    </small>
+                  </span>
                   <span
                     className="track"
                     style={{ backgroundSize: 100 / plan.duration + "% 100%" }}
@@ -164,6 +200,7 @@ export default function App({ state, send }: Props) {
           key={JSON.stringify(task)}
           state={state}
           send={send}
+          saving={saving}
           onSave={() => set(task.id)}
         />
       </div>

@@ -72,3 +72,38 @@ export function apply(
   report(next);
   return next;
 }
+
+// Validate persisted data before it reaches a view.
+export const savedState = z
+  .object({ tasks: z.array(task).min(1).max(30) })
+  .refine((s) => {
+    try {
+      report(s);
+      return s.tasks.every((t, i) => t.id === i + 1);
+    } catch {
+      return false;
+    }
+  });
+
+export function forecast(state: State, draft: Task) {
+  const checked = schema.safeParse({ type: "save", task: draft });
+  if (!checked.success)
+    return { ok: false as const, reason: "Enter a name and 1–30 whole days." };
+  try {
+    const before = report(state),
+      next = report(apply(state, checked.data, 0));
+    const moved = next.rows.filter(
+      (row) =>
+        row.id !== draft.id && row.start !== before.rows[row.id - 1]?.start,
+    );
+    return {
+      ok: true as const,
+      duration: next.duration,
+      delta: next.duration - before.duration,
+      moved: moved.map((t) => t.title),
+    };
+  } catch (e) {
+    if (!(e instanceof RangeError)) throw e;
+    return { ok: false as const, reason: e.message };
+  }
+}

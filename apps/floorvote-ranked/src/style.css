@@ -124,3 +124,26 @@ h1 {
     padding: 8px;
   }
 }
+
+.skipped {
+  background: #f1f2f5;
+  color: #676974;
+}
+.skipped span {
+  text-decoration: line-through;
+}
+.transfer {
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.transfer span {
+  font-size: 0.82rem;
+  color: #34528a;
+}
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+label select {
+  padding: 7px 12px;
+}

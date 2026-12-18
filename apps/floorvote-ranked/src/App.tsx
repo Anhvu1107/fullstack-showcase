@@ -9,13 +9,14 @@ import {
   ChartNoAxesColumn,
   Check,
 } from "lucide-react";
-import { titles, report } from "./domain";
+import { transfers, titles, report } from "./domain";
 const colors = ["#2e5db2", "#e9784a", "#438468", "#9566c1"];
 export default function App({ state, send }: Props) {
   const [rank, set] = useState([0, 1, 2, 3]),
     [step, go] = useState(0),
     [voted, done] = useState(false);
   const rounds = report(state);
+  const [limit, change] = useState(4);
   const index = Math.min(step, rounds.length - 1);
   const r = rounds[index];
   function move(i: number, to: number) {
@@ -51,9 +52,29 @@ export default function App({ state, send }: Props) {
             Move your favorite to the top. Each submission adds one sample
             ballot.
           </small>
+          <label className="spread">
+            Count preferences
+            <select
+              aria-label="Count preferences"
+              value={limit}
+              onChange={(e) => {
+                change(+e.target.value);
+                done(false);
+              }}
+            >
+              {[1, 2, 3, 4].map((n) => (
+                <option value={n} key={n}>
+                  {n === 4 ? "All four" : "Top " + n}
+                </option>
+              ))}
+            </select>
+          </label>
           {rank.map((id, i) => (
-            <div className="choice row" key={id}>
-              <b>{i + 1}</b>
+            <div
+              className={"choice row " + (i >= limit ? "skipped" : "")}
+              key={id}
+            >
+              <b>{i < limit ? i + 1 : "–"}</b>
               <i style={{ background: colors[id] }} />
               <span>{titles[id]}</span>
               <button
@@ -75,7 +96,7 @@ export default function App({ state, send }: Props) {
           <button
             className="primary"
             onClick={async () => {
-              if (await send({ type: "vote", ranking: rank })) {
+              if (await send({ type: "vote", ranking: rank.slice(0, limit) })) {
                 done(true);
                 go(0);
               }
@@ -134,6 +155,18 @@ export default function App({ state, send }: Props) {
               </div>
             </div>
           ))}
+          {index > 0 && (
+            <div className="transfer" role="status">
+              <b>Transferred from {titles[rounds[index - 1].eliminated!]}</b>
+              <div className="row">
+                {transfers(rounds, index).map((t) => (
+                  <span key={t.name}>
+                    {t.name} +{t.gain}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
           <div className="outcome">
             {r.tie
               ? "Elimination tie · " + r.tie.map((i) => titles[i]).join(" / ")

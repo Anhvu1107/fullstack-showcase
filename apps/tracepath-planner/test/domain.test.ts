@@ -34,3 +34,23 @@ test("invalid edges and direct cycles fail", () => {
       ),
     );
 });
+
+test("stored snapshots reject malformed state", () => {
+  assert.ok(d.savedState.safeParse(d.initial).success);
+  assert.equal(d.savedState.safeParse({}).success, false);
+});
+
+test("a draft shows downstream start changes without mutating the committed plan", () => {
+  const draft = d.forecast(d.initial, { ...d.initial.tasks[3], days: 8 });
+  assert.deepEqual(draft, {
+    ok: true,
+    duration: 19,
+    delta: 2,
+    moved: ["Integration", "Release"],
+  });
+  assert.equal(d.report(d.initial).duration, 17);
+  assert.equal(
+    d.forecast(d.initial, { ...d.initial.tasks[0], after: [8] }).ok,
+    false,
+  );
+});

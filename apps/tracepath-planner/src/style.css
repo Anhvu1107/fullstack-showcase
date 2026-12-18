@@ -116,3 +116,71 @@ form button {
     font-size: 0.82rem;
   }
 }
+
+.impact {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+}
+.impact p {
+  color: var(--accent);
+  font-weight: 650;
+}
+.timing {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.chart .line {
+  min-height: 54px;
+}
+.track i {
+  top: 14px;
+}
+.layout {
+  grid-template-columns: minmax(0, 1fr) 305px;
+}
+@media (max-width: 940px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.overview,
+.zoom {
+  display: none;
+}
+@media (max-width: 750px) {
+  .zoom {
+    display: block;
+    align-self: start;
+    font-size: 0.8rem;
+  }
+  .compact .chart {
+    min-width: 0 !important;
+  }
+  .compact .line {
+    grid-template-columns: 92px minmax(0, 1fr) 34px;
+    gap: 7px;
+  }
+  .compact .scale {
+    display: none;
+  }
+  .compact .overview {
+    display: flex;
+    justify-content: space-between;
+  }
+  .compact .track i {
+    font-size: 0;
+    min-width: 2px;
+  }
+  .compact .line.head {
+    min-height: 30px;
+  }
+  .compact .track {
+    background-image: linear-gradient(to right, #eee 1px, transparent 1px);
+  }
+}

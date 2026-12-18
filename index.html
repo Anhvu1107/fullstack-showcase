@@ -8,6 +8,20 @@
       name="description"
       content="Explore ten React and TypeScript applications with Fastify APIs, SQLite storage, interactive demos and engineering notes."
     />
+    <link
+      rel="alternate"
+      hreflang="vi"
+      href="https://anhvu1107.github.io/fullstack-showcase/vi.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://anhvu1107.github.io/fullstack-showcase/"
+    />
+    <meta
+      property="og:image"
+      content="https://anhvu1107.github.io/fullstack-showcase/gallery.png"
+    />
     <link rel="stylesheet" href="style.css" />
     <link
       rel="icon"
@@ -27,7 +41,11 @@
           />
         </svg>
         Anhvu1107</a
-      ><a href="https://github.com/Anhvu1107">GitHub profile ↗</a>
+      >
+      <div class="links">
+        <a class="lang" hreflang="vi" href="./vi.html">Tiếng Việt</a
+        ><a href="https://github.com/Anhvu1107">GitHub ↗</a>
+      </div>
     </header>
     <main>
       <div class="intro">
@@ -83,12 +101,17 @@
             <span>Dynamic programming</span><span>SVG map</span>
           </div>
           <details>
-            <summary>Implementation notes</summary>
+            <summary>Try it & explore the code</summary>
+            <p class="try">
+              Move the first stop down, set departure to 23:59 and optimize.
+              Export the itinerary. The last row must return to North terminal
+              on the following day.
+            </p>
             <p>
-              The Held–Karp solver caches the cheapest remaining tour by current
-              stop and a bit mask. The state space grows exponentially, so the
-              API accepts up to nine distinct deliveries. Distances include the
-              return trip.
+              The exact solver uses the remaining subset as a bit mask. The
+              tests compare it to exhaustive enumeration on every nonempty
+              subset of six stops. This covers 63 independent stop sets
+              including a depot return.
             </p>
             <a href="https://github.com/Anhvu1107/wayline-dispatch"
               >Explore the repository ↗</a
@@ -124,12 +147,19 @@
           </p>
           <div class="tags"><span>Concurrency</span><span>SQLite</span></div>
           <details>
-            <summary>Implementation notes</summary>
+            <summary>Try it & explore the code</summary>
+            <p class="try">
+              Open two tabs, select the same seats at 19:30 and reserve from the
+              first. The second tab will detect the conflict after
+              synchronization. Try the same seats at 16:30, download a receipt
+              and cancel only that reservation.
+            </p>
             <p>
-              The search scores contiguous blocks by row and distance to center.
-              A group may never cross an aisle. The server checks every seat and
-              calculates the total from the seating chart inside one write
-              transaction.
+              A party of four cannot silently become a party of three. If a
+              selection becomes stale, the checkout stays disabled until the
+              operator reviews it. The connected version writes a unique (show,
+              seat) pair for every occupied seat. Booking, occupancy and the
+              retry receipt share one SQLite transaction.
             </p>
             <a href="https://github.com/Anhvu1107/seatline-booking"
               >Explore the repository ↗</a
@@ -168,11 +198,18 @@
             <span>Time series</span><span>State machine</span>
           </div>
           <details>
-            <summary>Implementation notes</summary>
+            <summary>Try it & explore the code</summary>
+            <p class="try">
+              Choose Packing B and filter the incident log to Selected room. Run
+              the six-reading scenario. It opens an incident at sample 51 and
+              recovers at sample 54, fifteen simulated minutes later. Export the
+              48-sample window.
+            </p>
             <p>
-              A state machine tracks each room independently. Two consecutive
-              readings above 6°C open an incident and two at or below 5°C
-              resolve it. Acknowledgment records operator awareness separately.
+              The server validates the first tick before processing a batch.
+              Each subsequent reading runs through the state machine in order.
+              An alert can open and close inside a single batch even if the
+              final value looks normal.
             </p>
             <a href="https://github.com/Anhvu1107/frostline-monitor"
               >Explore the repository ↗</a
@@ -213,12 +250,17 @@
             <span>Critical path</span><span>Cycle detection</span>
           </div>
           <details>
-            <summary>Implementation notes</summary>
+            <summary>Try it & explore the code</summary>
+            <p class="try">
+              Increase UI implementation from six to eight days. The forecast
+              moves Integration and Release by two days. Add Release as a
+              dependency to see cycle rejection before saving.
+            </p>
             <p>
-              A depth-first traversal computes earliest finishes and detects
-              back edges. A reverse pass calculates latest starts and total
-              slack. Zero-slack tasks form the critical path. The same
-              calculation validates every save on the server.
+              A draft runs through the same validation and graph traversal as
+              the write endpoint. The inspector compares old and proposed
+              earliest starts. Invalid drafts leave the committed timeline
+              unchanged.
             </p>
             <a
               href="https://github.com/Anhvu1107/fullstack-showcase/tree/main/apps/tracepath-planner"
@@ -259,12 +301,17 @@
             <span>CSV parsing</span><span>Integer cents</span>
           </div>
           <details>
-            <summary>Implementation notes</summary>
+            <summary>Try it & explore the code</summary>
+            <p class="try">
+              Select Auto-match. Five of seven payments now match. Search for
+              BNK-903. Two invoices share its amount. Allocate INV-415 manually,
+              then inspect the exported ledger.
+            </p>
             <p>
-              Matching requires a unique open payment with an exact reference
-              and amount. A human can allocate an equal-value payment or undo
-              it. Decimal strings become integer cents without passing through
-              floating-point currency arithmetic.
+              The file picker and clipboard input share a preview that checks
+              the entire batch against existing IDs. A duplicate rejects the
+              batch before the UI can add a single payment. Review reasons
+              distinguish ambiguous, missing and mismatched references.
             </p>
             <a href="https://github.com/Anhvu1107/clearsheet-reconcile"
               >Explore the repository ↗</a
@@ -305,12 +352,17 @@
             <span>Stable hashing</span><span>Evaluation API</span>
           </div>
           <details>
-            <summary>Implementation notes</summary>
+            <summary>Try it & explore the code</summary>
+            <p class="try">
+              Set smart-search to 75%. Compare the users entering and leaving,
+              inspect guest-19, then publish and restore the old rule. Download
+              the published rules as JSON.
+            </p>
             <p>
-              A flag-specific FNV-1a hash maps a UTF-8 user key into one of
-              10,000 buckets. Increasing exposure preserves the original cohort.
-              A 200-user preview shows sampling variation. Publishing snapshots
-              the previous rule for rollback.
+              Each flag hashes a user key into a stable bucket. As a threshold
+              rises, existing users remain eligible. Draft calculations and
+              published evaluations share the same function. The impact panel
+              compares both versions on 200 synthetic keys.
             </p>
             <a
               href="https://github.com/Anhvu1107/fullstack-showcase/tree/main/apps/switchyard-flags"
@@ -350,11 +402,16 @@
             <span>FEFO allocation</span><span>Audit trail</span>
           </div>
           <details>
-            <summary>Implementation notes</summary>
+            <summary>Try it & explore the code</summary>
+            <p class="try">
+              Hold ES-18. A 25-unit issue now uses only ES-21. Release the held
+              lot and issue 25. The plan should split across ES-18 and ES-21.
+              Filter the movement log by either code.
+            </p>
             <p>
-              First-expired, first-out allocation sorts usable batches by expiry
-              date and then lot code. The server recomputes the pick list before
-              deducting any units. Insufficient stock rejects the entire issue.
+              Quarantine changes availability without subtracting physical
+              stock. The server recalculates every deduction against the current
+              state, even when the client has already previewed a pick list.
             </p>
             <a href="https://github.com/Anhvu1107/lotwise-inventory"
               >Explore the repository ↗</a
@@ -393,12 +450,16 @@
             <span>Constraints</span><span>CSV export</span>
           </div>
           <details>
-            <summary>Implementation notes</summary>
+            <summary>Try it & explore the code</summary>
+            <p class="try">
+              Mark An Tran on Monday as Leave. Use Fill gaps, then download the
+              CSV. Leave should remain visible, count as zero hours and never
+              receive an automatic assignment.
+            </p>
             <p>
-              The scheduler considers only empty cells, prioritizes the smallest
-              workload and checks both adjacent days. Changing Tuesday can
-              invalidate a Wednesday shift, so validation runs across the whole
-              row.
+              The scheduler prioritizes shifts with the fewest eligible staff
+              relative to need. It tries lighter workloads first, checks both
+              neighboring days and backtracks when the next choice is blocked.
             </p>
             <a href="https://github.com/Anhvu1107/shiftweave-roster"
               >Explore the repository ↗</a
@@ -437,12 +498,17 @@
           </p>
           <div class="tags"><span>sRGB</span><span>Design tokens</span></div>
           <details>
-            <summary>Implementation notes</summary>
+            <summary>Try it & explore the code</summary>
+            <p class="try">
+              Enter #000 and #fff into the HEX fields. The result should read
+              21.00:1. Customize the preview text, save a pair and copy the
+              address to share the two colors.
+            </p>
             <p>
-              The checker converts sRGB channels into linear light, then
-              calculates relative luminance. A suggestion blends the foreground
-              toward black or white until the quantized color passes 4.5:1. Pass
-              indicators use unrounded values.
+              Short and six-digit HEX values normalize to the same form. Invalid
+              values stay outside the saved library. The display truncates to
+              two decimals to avoid rounding a failing contrast value up to the
+              threshold.
             </p>
             <a
               href="https://github.com/Anhvu1107/fullstack-showcase/tree/main/apps/inkpair-studio"
@@ -484,12 +550,16 @@
             <span>Instant runoff</span><span>Tie handling</span>
           </div>
           <details>
-            <summary>Implementation notes</summary>
+            <summary>Try it & explore the code</summary>
+            <p class="try">
+              Choose Round 2. Of the six Open hardware votes, three transfer to
+              Creative coding, two to Edge computing and one is exhausted. Try a
+              top-two ballot to see partial rankings in practice.
+            </p>
             <p>
-              Each ballot counts toward its first active choice. A strict
-              majority of active ballots wins. Otherwise the lowest candidate
-              drops out. Exhausted ballots stop contributing to the denominator.
-              A tie for last pauses the count.
+              After each elimination, the new counts are compared with the
+              preceding round. The transfer amounts plus newly exhausted ballots
+              must equal the prior count for the eliminated option.
             </p>
             <a
               href="https://github.com/Anhvu1107/fullstack-showcase/tree/main/apps/floorvote-ranked"

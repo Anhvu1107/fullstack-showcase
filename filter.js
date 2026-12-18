@@ -7,9 +7,18 @@ buttons.forEach((button, i) =>
     );
     projects.forEach(
       (item) =>
-        (item.hidden = !!i && item.dataset.group !== button.textContent),
+        (item.hidden = !!i && item.dataset.group !== button.textContent.trim()),
     );
     document.querySelector("output").textContent =
-      projects.filter((item) => !item.hidden).length + " projects";
+      projects.filter((item) => !item.hidden).length +
+      (document.documentElement.lang === "vi" ? " dự án" : " projects");
+    const target = document.querySelector(".lang");
+    const page = target.getAttribute("href").split("?")[0];
+    target.setAttribute("href", i ? page + "?group=" + i : page);
   }),
 );
+const initialGroup = Number(new URLSearchParams(location.search).get("group"));
+if (initialGroup && filtersExist(initialGroup)) buttons[initialGroup].click();
+function filtersExist(index) {
+  return Number.isInteger(index) && index > 0 && index < buttons.length;
+}

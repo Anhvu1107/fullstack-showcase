@@ -8,11 +8,15 @@ import {
   ArrowUpRight,
   SlidersHorizontal,
 } from "lucide-react";
-import { evaluate, type Flag } from "./domain";
+import { impact, evaluate, type Flag } from "./domain";
 function Editor({ flag, send }: { flag: Flag; send: Props["send"] }) {
   const [draft, edit] = useState(flag);
   const [key, set] = useState("guest-19");
   const decision = evaluate(draft, key.trim());
+  const delta = impact(flag, draft);
+  const changed =
+    flag.enabled !== draft.enabled || flag.percent !== draft.percent;
+  const [focus, point] = useState(0);
   const preview = Array.from(
     { length: 200 },
     (_, i) => evaluate(draft, "guest-" + i).enabled,
@@ -48,6 +52,25 @@ function Editor({ flag, send }: { flag: Flag; send: Props["send"] }) {
           {preview.map((on, i) => (
             <button
               aria-pressed={on}
+              tabIndex={i === focus ? 0 : -1}
+              onFocus={() => point(i)}
+              onKeyDown={(e) => {
+                const offset = (
+                  {
+                    ArrowLeft: -1,
+                    ArrowRight: 1,
+                    ArrowUp: -1,
+                    ArrowDown: 1,
+                  } as Record<string, number>
+                )[e.key];
+                if (!offset) return;
+                e.preventDefault();
+                const dest = Math.max(0, Math.min(199, i + offset));
+                (
+                  e.currentTarget.parentElement?.children[dest] as HTMLElement
+                )?.focus();
+                set("guest-" + dest);
+              }}
               aria-label={"Inspect guest " + i}
               title={"guest-" + i}
               key={i}
@@ -55,12 +78,18 @@ function Editor({ flag, send }: { flag: Flag; send: Props["send"] }) {
             />
           ))}
         </div>
+        <div className="row delta" role="status">
+          <span>+{delta.enter} entering</span>
+          <span>−{delta.exit} leaving</span>
+          <span>{delta.retained} retained</span>
+        </div>
         <div className="spread">
           <small>
             {preview.filter(Boolean).length} of 200 sample users enabled
           </small>
           <button
             className="primary"
+            disabled={!changed}
             onClick={() => send({ type: "publish", flag: draft })}
           >
             Publish changes <ArrowUpRight />
@@ -110,7 +139,19 @@ export default function App({ state, send }: Props) {
       </header>
       <div className="intro">
         <p className="kicker">Delivery / Web client</p>
-        <h1>Feature flags</h1>
+        <div className="spread">
+          <h1>Feature flags</h1>
+          <a
+            className="button"
+            download="published-flags.json"
+            href={
+              "data:application/json," +
+              encodeURIComponent(JSON.stringify(state.flags, null, 2))
+            }
+          >
+            Export published rules
+          </a>
+        </div>
       </div>
       <div className="layout">
         <aside className="stack">

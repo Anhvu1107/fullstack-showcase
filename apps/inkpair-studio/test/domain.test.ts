@@ -21,3 +21,15 @@ test("case changes do not bypass duplicate detection", () =>
       1,
     ),
   ));
+
+test("stored snapshots reject malformed state", () => {
+  assert.ok(d.savedState.safeParse(d.initial).success);
+  assert.equal(d.savedState.safeParse({}).success, false);
+});
+
+test("short hex and share links normalize strictly", () => {
+  assert.equal(d.normalizeHex("#0Be"), "#00bbee");
+  assert.deepEqual(d.fromHash("#123-a00000"), { fg: "#112233", bg: "#a00000" });
+  for (const hash of ["#red-blue", "#abc", "#000-fff-aaa", "#f00f-fff"])
+    assert.equal(d.fromHash(hash), null);
+});

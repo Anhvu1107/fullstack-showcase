@@ -116,3 +116,22 @@ code {
     font-size: 1.15rem;
   }
 }
+
+.delta {
+  font-size: 0.85rem;
+  gap: 14px;
+  color: var(--mute);
+}
+.delta span:first-child {
+  color: #94e5bd;
+}
+.delta span:nth-child(2) {
+  color: #ffb997;
+}
+.intro .spread {
+  gap: 10px;
+}
+.cohort button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}

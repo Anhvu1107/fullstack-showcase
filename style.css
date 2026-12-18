@@ -254,3 +254,67 @@ summary:focus-visible {
     transform: none;
   }
 }
+.links {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+}
+.links a.lang {
+  font-size: 0.87rem;
+  border: 1px solid #cbd1db;
+  padding: 7px 13px;
+  border-radius: 22px;
+  color: #263968;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+.try {
+  background: #eef2fe;
+  color: #202e62;
+  padding: 13px 16px;
+  border-radius: 9px;
+}
+html[lang="vi"] .code {
+  font-family: system-ui, sans-serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.055em;
+}
+html[lang="vi"] h1 {
+  letter-spacing: -0.055em;
+}
+html[lang="vi"] p {
+  line-height: 1.6;
+}
+details[open] summary {
+  color: var(--blue);
+}
+@media (max-width: 600px) {
+  .links {
+    gap: 12px;
+  }
+  header a:first-child {
+    font-size: 1rem;
+  }
+  .links a.lang {
+    font-size: 0.8rem;
+    padding: 6px 9px;
+  }
+  html[lang="vi"] .actions a {
+    font-size: 0.8rem;
+    padding: 7px 9px;
+  }
+}
+@media (max-width: 360px) {
+  header a:first-child {
+    font-size: 0.86rem;
+  }
+  header svg {
+    width: 24px;
+  }
+  .links {
+    gap: 8px;
+  }
+  .links a.lang {
+    padding: 5px 7px;
+  }
+}

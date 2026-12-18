@@ -1,6 +1,6 @@
 # Full-stack projects
 
-[Browse all ten interactive demos](https://anhvu1107.github.io/fullstack-showcase/)
+[Xem portfolio tiếng Việt](https://anhvu1107.github.io/fullstack-showcase/vi.html) · [Browse all ten interactive demos](https://anhvu1107.github.io/fullstack-showcase/)
 
 [![Project gallery with Wayline and Seatline](gallery.png)](https://anhvu1107.github.io/fullstack-showcase/)
 
@@ -36,7 +36,14 @@ npm start --workspace=tracepath-planner
 
 Open [the local app](http://127.0.0.1:3000). Change the workspace to `inkpair-studio`, `switchyard-flags` or `floorvote-ranked` to run another project. Each app has its own database. To start several at once, give them different `PORT` values.
 
-For browser checks, run `npx playwright-core install chromium` followed by `npm run test:browser`. Running `npm run demo` builds the complete static site in `dist/`. Run `npm run build` again before using a connected app.
+For browser checks, run `npx playwright-core install chromium` followed by `npm run test:browser`. Running `npm run demo` builds the complete static site in `dist/`. The connected builds stay in each application’s own `dist/` directory. The gallery collects standalone bundles from `demo-dist/`.
+
+## Shared code
+
+- [Service](shared/service.ts) acquires a SQLite write lock and pairs committed revisions with optional idempotency receipts.
+- [Workspace client](shared/workspace.ts) keeps browser storage separate from connected API calls.
+- [React shell](shared/shell.tsx) manages refreshes, conflict feedback and recovery. Each app supplies its own typed commands, state validator and interface.
+- [Gallery tests](gallery.test.mjs) check both language editions against the same ten projects.
 
 ## Start with a problem
 

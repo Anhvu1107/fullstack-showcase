@@ -1,6 +1,6 @@
 import type { Props } from "./main";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Blend,
   ArrowLeftRight,
@@ -9,9 +9,32 @@ import {
   X,
   Sparkles,
 } from "lucide-react";
-import { ratio, suggest } from "./domain";
+import { ratio, suggest, normalizeHex, fromHash } from "./domain";
 export default function App({ state, send }: Props) {
-  const [pair, set] = useState({ fg: "#ef603f", bg: "#fff0ce" });
+  const [pair, set] = useState(
+    () => fromHash(location.hash) ?? { fg: "#ef603f", bg: "#fff0ce" },
+  );
+  const [text, change] = useState(
+    "A small shift in contrast can change the way a whole page reads.",
+  );
+  const [field, update] = useState<{ key: "fg" | "bg"; raw: string }>();
+  const invalid = field && !normalizeHex(field.raw);
+  useEffect(() => {
+    const handle = () => {
+      const colors = fromHash(location.hash);
+      if (colors) {
+        set(colors);
+        update(undefined);
+      }
+    };
+    addEventListener("hashchange", handle);
+    return () => removeEventListener("hashchange", handle);
+  }, []);
+  useEffect(() => {
+    const hash = "#" + pair.fg.slice(1) + "-" + pair.bg.slice(1);
+    if (hash !== location.hash) history.replaceState(null, "", hash);
+  }, [pair]);
+
   const { fg, bg } = pair;
   const value = ratio(pair);
   const css = ":root {\n  --ink: " + fg + ";\n  --paper: " + bg + ";\n}\n";
@@ -42,9 +65,7 @@ export default function App({ state, send }: Props) {
             <br />
             in context.
           </h1>
-          <p>
-            A small shift in contrast can change the way a whole page reads.
-          </p>
+          <p>{text || "Type your own sample in the checker."}</p>
           <div className="spread">
             <span>Regular · 18 px</span>
             <strong>Aa</strong>
@@ -54,25 +75,51 @@ export default function App({ state, send }: Props) {
           <h2>Contrast checker</h2>
           <div className="controls">
             {(["fg", "bg"] as const).map((key, i) => (
-              <label key={key}>
-                {i ? "Background" : "Text"}
+              <div key={key}>
+                <label>
+                  {i ? "Background" : "Text"}
+                  <input
+                    type="color"
+                    value={pair[key]}
+                    onChange={(e) => {
+                      update(undefined);
+                      set({ ...pair, [key]: e.target.value });
+                    }}
+                  />
+                </label>
                 <input
-                  type="color"
-                  value={pair[key]}
-                  onChange={(e) => set({ ...pair, [key]: e.target.value })}
+                  className="hex"
+                  aria-label={i ? "Background HEX" : "Text HEX"}
+                  aria-invalid={field?.key === key && !!invalid}
+                  value={field?.key === key ? field.raw : pair[key]}
+                  maxLength={7}
+                  onChange={(e) => {
+                    const raw = e.target.value;
+                    update({ key, raw });
+                    const hex = normalizeHex(raw);
+                    if (hex) set({ ...pair, [key]: hex });
+                  }}
+                  onBlur={() => {
+                    if (!invalid) update(undefined);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") update(undefined);
+                  }}
                 />
-                <b>{pair[key]}</b>
-              </label>
+              </div>
             ))}
             <button
               aria-label="Swap colors"
-              onClick={() => set({ fg: bg, bg: fg })}
+              onClick={() => {
+                update(undefined);
+                set({ fg: bg, bg: fg });
+              }}
             >
               <ArrowLeftRight />
             </button>
           </div>
           <div className="spread">
-            <strong>{value.toFixed(2)}:1</strong>
+            <strong>{(Math.floor(value * 100) / 100).toFixed(2)}:1</strong>
             <small>WCAG 2 · sRGB</small>
           </div>
           {(
@@ -91,8 +138,23 @@ export default function App({ state, send }: Props) {
               </b>
             </div>
           ))}
+          {invalid && (
+            <p role="alert">
+              Enter 3 or 6 hex digits. Preview uses the last valid value.
+            </p>
+          )}
+          <details>
+            <summary>Customize sample text</summary>
+            <textarea
+              maxLength={160}
+              aria-label="Preview text"
+              className="full"
+              value={text}
+              onChange={(e) => change(e.target.value)}
+            />
+          </details>
           <div className="row actions">
-            {value < 4.5 && (
+            {value < 4.5 && !invalid && (
               <button onClick={() => set({ ...pair, fg: suggest(pair) })}>
                 <Sparkles />
                 Fix contrast
@@ -100,6 +162,7 @@ export default function App({ state, send }: Props) {
             )}
             <button
               className="primary"
+              disabled={!!invalid}
               onClick={() => send({ type: "save", pair })}
             >
               <Plus />
@@ -110,13 +173,17 @@ export default function App({ state, send }: Props) {
       </section>
       <div className="spread">
         <h2>Saved pairs</h2>
+        <small>Share the address bar link to open the current colors.</small>
         <small>{state.library.length} / 30</small>
       </div>
       <div className="library">
         {state.library.map((p) => (
           <div key={p.fg + p.bg}>
             <button
-              onClick={() => set(p)}
+              onClick={() => {
+                update(undefined);
+                set(p);
+              }}
               style={{ color: p.fg, background: p.bg }}
             >
               Aa <span>{ratio(p).toFixed(2)}:1</span>
