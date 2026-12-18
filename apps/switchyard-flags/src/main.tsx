@@ -143,7 +143,7 @@ function Workspace() {
           {demo ? <RotateCcw size={14} /> : <RefreshCw size={14} />}
           {demo ? "Reset demo" : "Refresh"}
         </button>
-        <a href="https://github.com/Anhvu1107/switchyard-flags">
+        <a href="https://github.com/Anhvu1107/fullstack-showcase/tree/main/apps/switchyard-flags">
           <CodeXml size={17} /> Source
         </a>
       </footer>

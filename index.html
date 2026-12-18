@@ -1,1 +1,508 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#121519"/><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffa55c'/%3E%3Cpath d='M7 12H25M7 20H18' stroke='%23151519' stroke-width='4'/%3E%3C/svg%3E"/><title>Switchyard · Feature management</title><meta name="description" content="A feature flag console with deterministic rollouts, cohort previews and an evaluation API." /></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Full-stack projects · Anhvu1107</title>
+    <meta
+      name="description"
+      content="Explore ten React and TypeScript applications with Fastify APIs, SQLite storage, interactive demos and engineering notes."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%232e48ee'/%3E%3Cpath d='M7 24l9-17 9 17' stroke='white' fill='none' stroke-width='4'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header>
+      <a href="#top" id="top"
+        ><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="currentColor" />
+          <path
+            d="M8 27l10-19 10 19M13 20h9"
+            stroke="white"
+            fill="none"
+            stroke-width="3.4"
+          />
+        </svg>
+        Anhvu1107</a
+      ><a href="https://github.com/Anhvu1107">GitHub profile ↗</a>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <div class="code">
+            React &nbsp; / &nbsp; TypeScript &nbsp; / &nbsp; Fastify &nbsp; /
+            &nbsp; SQLite
+          </div>
+          <h1>Full-stack projects<span>.</span></h1>
+        </div>
+        <p>
+          Try ten browser demos with sample data. Each project includes a local
+          API, tests and a guide to the decisions behind the code.
+        </p>
+      </div>
+      <nav aria-label="Filter projects">
+        <button aria-pressed="true">All projects</button
+        ><button aria-pressed="false">Operations</button
+        ><button aria-pressed="false">Transactions</button
+        ><button aria-pressed="false">Planning</button
+        ><button aria-pressed="false">Developer tools</button
+        ><output aria-live="polite">10 projects</output>
+      </nav>
+      <div class="grid">
+        <article data-group="Operations" id="wayline-dispatch">
+          <a
+            href="https://anhvu1107.github.io/wayline-dispatch/"
+            class="image"
+            aria-label="Try Wayline"
+            ><img
+              width="1360"
+              height="900"
+              src="./shots/wayline-dispatch.png"
+              alt="Wayline desktop preview"
+          /></a>
+          <div class="code">01 &nbsp; / &nbsp; Dispatch routing</div>
+          <div class="heading">
+            <h2>Wayline</h2>
+            <div class="actions">
+              <a href="https://github.com/Anhvu1107/wayline-dispatch">Code</a
+              ><a
+                class="launch"
+                href="https://anhvu1107.github.io/wayline-dispatch/"
+                >Demo ↗</a
+              >
+            </div>
+          </div>
+          <p>
+            Compare a driver's original run with the shortest round trip through
+            up to nine stops.
+          </p>
+          <div class="tags">
+            <span>Dynamic programming</span><span>SVG map</span>
+          </div>
+          <details>
+            <summary>Implementation notes</summary>
+            <p>
+              The Held–Karp solver caches the cheapest remaining tour by current
+              stop and a bit mask. The state space grows exponentially, so the
+              API accepts up to nine distinct deliveries. Distances include the
+              return trip.
+            </p>
+            <a href="https://github.com/Anhvu1107/wayline-dispatch"
+              >Explore the repository ↗</a
+            >
+          </details>
+        </article>
+        <article data-group="Transactions" id="seatline-booking">
+          <a
+            href="https://anhvu1107.github.io/seatline-booking/"
+            class="image"
+            aria-label="Try Seatline"
+            ><img
+              width="1360"
+              height="900"
+              src="./shots/seatline-booking.png"
+              alt="Seatline desktop preview"
+          /></a>
+          <div class="code">02 &nbsp; / &nbsp; Cinema booking</div>
+          <div class="heading">
+            <h2>Seatline</h2>
+            <div class="actions">
+              <a href="https://github.com/Anhvu1107/seatline-booking">Code</a
+              ><a
+                class="launch"
+                href="https://anhvu1107.github.io/seatline-booking/"
+                >Demo ↗</a
+              >
+            </div>
+          </div>
+          <p>
+            Find adjacent seats, reserve a group and see how the API handles
+            competing requests.
+          </p>
+          <div class="tags"><span>Concurrency</span><span>SQLite</span></div>
+          <details>
+            <summary>Implementation notes</summary>
+            <p>
+              The search scores contiguous blocks by row and distance to center.
+              A group may never cross an aisle. The server checks every seat and
+              calculates the total from the seating chart inside one write
+              transaction.
+            </p>
+            <a href="https://github.com/Anhvu1107/seatline-booking"
+              >Explore the repository ↗</a
+            >
+          </details>
+        </article>
+        <article data-group="Operations" id="frostline-monitor">
+          <a
+            href="https://anhvu1107.github.io/frostline-monitor/"
+            class="image"
+            aria-label="Try Frostline"
+            ><img
+              loading="lazy"
+              width="1360"
+              height="900"
+              src="./shots/frostline-monitor.png"
+              alt="Frostline desktop preview"
+          /></a>
+          <div class="code">03 &nbsp; / &nbsp; Cold chain monitoring</div>
+          <div class="heading">
+            <h2>Frostline</h2>
+            <div class="actions">
+              <a href="https://github.com/Anhvu1107/frostline-monitor">Code</a
+              ><a
+                class="launch"
+                href="https://anhvu1107.github.io/frostline-monitor/"
+                >Demo ↗</a
+              >
+            </div>
+          </div>
+          <p>
+            Simulate temperature changes and see when a room enters or recovers
+            from an alert.
+          </p>
+          <div class="tags">
+            <span>Time series</span><span>State machine</span>
+          </div>
+          <details>
+            <summary>Implementation notes</summary>
+            <p>
+              A state machine tracks each room independently. Two consecutive
+              readings above 6°C open an incident and two at or below 5°C
+              resolve it. Acknowledgment records operator awareness separately.
+            </p>
+            <a href="https://github.com/Anhvu1107/frostline-monitor"
+              >Explore the repository ↗</a
+            >
+          </details>
+        </article>
+        <article data-group="Planning" id="tracepath-planner">
+          <a
+            href="https://anhvu1107.github.io/fullstack-showcase/apps/tracepath-planner/"
+            class="image"
+            aria-label="Try Tracepath"
+            ><img
+              loading="lazy"
+              width="1360"
+              height="900"
+              src="./shots/tracepath-planner.png"
+              alt="Tracepath desktop preview"
+          /></a>
+          <div class="code">04 &nbsp; / &nbsp; Project timelines</div>
+          <div class="heading">
+            <h2>Tracepath</h2>
+            <div class="actions">
+              <a
+                href="https://github.com/Anhvu1107/fullstack-showcase/tree/main/apps/tracepath-planner"
+                >Code</a
+              ><a
+                class="launch"
+                href="https://anhvu1107.github.io/fullstack-showcase/apps/tracepath-planner/"
+                >Demo ↗</a
+              >
+            </div>
+          </div>
+          <p>
+            Adjust an estimate and trace the dependencies that move the release
+            date.
+          </p>
+          <div class="tags">
+            <span>Critical path</span><span>Cycle detection</span>
+          </div>
+          <details>
+            <summary>Implementation notes</summary>
+            <p>
+              A depth-first traversal computes earliest finishes and detects
+              back edges. A reverse pass calculates latest starts and total
+              slack. Zero-slack tasks form the critical path. The same
+              calculation validates every save on the server.
+            </p>
+            <a
+              href="https://github.com/Anhvu1107/fullstack-showcase/tree/main/apps/tracepath-planner"
+              >Explore the repository ↗</a
+            >
+          </details>
+        </article>
+        <article data-group="Transactions" id="clearsheet-reconcile">
+          <a
+            href="https://anhvu1107.github.io/clearsheet-reconcile/"
+            class="image"
+            aria-label="Try Clearsheet"
+            ><img
+              loading="lazy"
+              width="1360"
+              height="900"
+              src="./shots/clearsheet-reconcile.png"
+              alt="Clearsheet desktop preview"
+          /></a>
+          <div class="code">05 &nbsp; / &nbsp; Payment reconciliation</div>
+          <div class="heading">
+            <h2>Clearsheet</h2>
+            <div class="actions">
+              <a href="https://github.com/Anhvu1107/clearsheet-reconcile"
+                >Code</a
+              ><a
+                class="launch"
+                href="https://anhvu1107.github.io/clearsheet-reconcile/"
+                >Demo ↗</a
+              >
+            </div>
+          </div>
+          <p>
+            Import payments, match unique references and review ambiguous
+            amounts manually.
+          </p>
+          <div class="tags">
+            <span>CSV parsing</span><span>Integer cents</span>
+          </div>
+          <details>
+            <summary>Implementation notes</summary>
+            <p>
+              Matching requires a unique open payment with an exact reference
+              and amount. A human can allocate an equal-value payment or undo
+              it. Decimal strings become integer cents without passing through
+              floating-point currency arithmetic.
+            </p>
+            <a href="https://github.com/Anhvu1107/clearsheet-reconcile"
+              >Explore the repository ↗</a
+            >
+          </details>
+        </article>
+        <article data-group="Developer tools" id="switchyard-flags">
+          <a
+            href="https://anhvu1107.github.io/fullstack-showcase/apps/switchyard-flags/"
+            class="image"
+            aria-label="Try Switchyard"
+            ><img
+              loading="lazy"
+              width="1360"
+              height="900"
+              src="./shots/switchyard-flags.png"
+              alt="Switchyard desktop preview"
+          /></a>
+          <div class="code">06 &nbsp; / &nbsp; Feature rollouts</div>
+          <div class="heading">
+            <h2>Switchyard</h2>
+            <div class="actions">
+              <a
+                href="https://github.com/Anhvu1107/fullstack-showcase/tree/main/apps/switchyard-flags"
+                >Code</a
+              ><a
+                class="launch"
+                href="https://anhvu1107.github.io/fullstack-showcase/apps/switchyard-flags/"
+                >Demo ↗</a
+              >
+            </div>
+          </div>
+          <p>
+            Preview a cohort of 200 users, publish a rule and restore its
+            previous value.
+          </p>
+          <div class="tags">
+            <span>Stable hashing</span><span>Evaluation API</span>
+          </div>
+          <details>
+            <summary>Implementation notes</summary>
+            <p>
+              A flag-specific FNV-1a hash maps a UTF-8 user key into one of
+              10,000 buckets. Increasing exposure preserves the original cohort.
+              A 200-user preview shows sampling variation. Publishing snapshots
+              the previous rule for rollback.
+            </p>
+            <a
+              href="https://github.com/Anhvu1107/fullstack-showcase/tree/main/apps/switchyard-flags"
+              >Explore the repository ↗</a
+            >
+          </details>
+        </article>
+        <article data-group="Operations" id="lotwise-inventory">
+          <a
+            href="https://anhvu1107.github.io/lotwise-inventory/"
+            class="image"
+            aria-label="Try Lotwise"
+            ><img
+              loading="lazy"
+              width="1360"
+              height="900"
+              src="./shots/lotwise-inventory.png"
+              alt="Lotwise desktop preview"
+          /></a>
+          <div class="code">07 &nbsp; / &nbsp; Batch inventory</div>
+          <div class="heading">
+            <h2>Lotwise</h2>
+            <div class="actions">
+              <a href="https://github.com/Anhvu1107/lotwise-inventory">Code</a
+              ><a
+                class="launch"
+                href="https://anhvu1107.github.io/lotwise-inventory/"
+                >Demo ↗</a
+              >
+            </div>
+          </div>
+          <p>
+            Split an order across lots in expiry order and protect the ledger
+            against partial deductions.
+          </p>
+          <div class="tags">
+            <span>FEFO allocation</span><span>Audit trail</span>
+          </div>
+          <details>
+            <summary>Implementation notes</summary>
+            <p>
+              First-expired, first-out allocation sorts usable batches by expiry
+              date and then lot code. The server recomputes the pick list before
+              deducting any units. Insufficient stock rejects the entire issue.
+            </p>
+            <a href="https://github.com/Anhvu1107/lotwise-inventory"
+              >Explore the repository ↗</a
+            >
+          </details>
+        </article>
+        <article data-group="Planning" id="shiftweave-roster">
+          <a
+            href="https://anhvu1107.github.io/shiftweave-roster/"
+            class="image"
+            aria-label="Try Shiftweave"
+            ><img
+              loading="lazy"
+              width="1360"
+              height="900"
+              src="./shots/shiftweave-roster.png"
+              alt="Shiftweave desktop preview"
+          /></a>
+          <div class="code">08 &nbsp; / &nbsp; Staff scheduling</div>
+          <div class="heading">
+            <h2>Shiftweave</h2>
+            <div class="actions">
+              <a href="https://github.com/Anhvu1107/shiftweave-roster">Code</a
+              ><a
+                class="launch"
+                href="https://anhvu1107.github.io/shiftweave-roster/"
+                >Demo ↗</a
+              >
+            </div>
+          </div>
+          <p>
+            Build a weekly roster while enforcing rest periods, daily coverage
+            and hour limits.
+          </p>
+          <div class="tags">
+            <span>Constraints</span><span>CSV export</span>
+          </div>
+          <details>
+            <summary>Implementation notes</summary>
+            <p>
+              The scheduler considers only empty cells, prioritizes the smallest
+              workload and checks both adjacent days. Changing Tuesday can
+              invalidate a Wednesday shift, so validation runs across the whole
+              row.
+            </p>
+            <a href="https://github.com/Anhvu1107/shiftweave-roster"
+              >Explore the repository ↗</a
+            >
+          </details>
+        </article>
+        <article data-group="Developer tools" id="inkpair-studio">
+          <a
+            href="https://anhvu1107.github.io/fullstack-showcase/apps/inkpair-studio/"
+            class="image"
+            aria-label="Try Inkpair"
+            ><img
+              loading="lazy"
+              width="1360"
+              height="900"
+              src="./shots/inkpair-studio.png"
+              alt="Inkpair desktop preview"
+          /></a>
+          <div class="code">09 &nbsp; / &nbsp; Color contrast</div>
+          <div class="heading">
+            <h2>Inkpair</h2>
+            <div class="actions">
+              <a
+                href="https://github.com/Anhvu1107/fullstack-showcase/tree/main/apps/inkpair-studio"
+                >Code</a
+              ><a
+                class="launch"
+                href="https://anhvu1107.github.io/fullstack-showcase/apps/inkpair-studio/"
+                >Demo ↗</a
+              >
+            </div>
+          </div>
+          <p>
+            Compare foreground and background colors, adjust the text for
+            readability and export CSS.
+          </p>
+          <div class="tags"><span>sRGB</span><span>Design tokens</span></div>
+          <details>
+            <summary>Implementation notes</summary>
+            <p>
+              The checker converts sRGB channels into linear light, then
+              calculates relative luminance. A suggestion blends the foreground
+              toward black or white until the quantized color passes 4.5:1. Pass
+              indicators use unrounded values.
+            </p>
+            <a
+              href="https://github.com/Anhvu1107/fullstack-showcase/tree/main/apps/inkpair-studio"
+              >Explore the repository ↗</a
+            >
+          </details>
+        </article>
+        <article data-group="Planning" id="floorvote-ranked">
+          <a
+            href="https://anhvu1107.github.io/fullstack-showcase/apps/floorvote-ranked/"
+            class="image"
+            aria-label="Try Floorvote"
+            ><img
+              loading="lazy"
+              width="1360"
+              height="900"
+              src="./shots/floorvote-ranked.png"
+              alt="Floorvote desktop preview"
+          /></a>
+          <div class="code">10 &nbsp; / &nbsp; Ranked voting</div>
+          <div class="heading">
+            <h2>Floorvote</h2>
+            <div class="actions">
+              <a
+                href="https://github.com/Anhvu1107/fullstack-showcase/tree/main/apps/floorvote-ranked"
+                >Code</a
+              ><a
+                class="launch"
+                href="https://anhvu1107.github.io/fullstack-showcase/apps/floorvote-ranked/"
+                >Demo ↗</a
+              >
+            </div>
+          </div>
+          <p>
+            Cast a sample ballot and replay each round as votes transfer between
+            topics.
+          </p>
+          <div class="tags">
+            <span>Instant runoff</span><span>Tie handling</span>
+          </div>
+          <details>
+            <summary>Implementation notes</summary>
+            <p>
+              Each ballot counts toward its first active choice. A strict
+              majority of active ballots wins. Otherwise the lowest candidate
+              drops out. Exhausted ballots stop contributing to the denominator.
+              A tie for last pauses the count.
+            </p>
+            <a
+              href="https://github.com/Anhvu1107/fullstack-showcase/tree/main/apps/floorvote-ranked"
+              >Explore the repository ↗</a
+            >
+          </details>
+        </article>
+      </div>
+    </main>
+    <footer>
+      <a href="https://github.com/Anhvu1107">github.com/Anhvu1107</a
+      ><a href="#top">Back to top ↑</a>
+    </footer>
+    <script src="filter.js"></script>
+  </body>
+</html>

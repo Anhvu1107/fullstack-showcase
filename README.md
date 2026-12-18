@@ -1,79 +1,46 @@
-# Switchyard
+# Full-stack projects
 
-A feature flag console with deterministic rollouts, cohort previews and an evaluation API.
+[Browse all ten interactive demos](https://anhvu1107.github.io/fullstack-showcase/)
 
-[Open interactive demo](https://anhvu1107.github.io/switchyard-flags/) · [CI results](https://github.com/Anhvu1107/switchyard-flags/actions/workflows/check.yml) · [Business rules](src/domain.ts) · [API tests](test/api.test.ts)
+[![Project gallery with Wayline and Seatline](gallery.png)](https://anhvu1107.github.io/fullstack-showcase/)
 
-![Switchyard running with sample data](docs/preview.png)
+Each application pairs a React interface with a TypeScript and Fastify API backed by SQLite. The hosted demos use sample data in browser storage. The repositories include instructions for running the connected version locally.
 
-## Try it
+| Project                                                                                       | Engineering focus                                                                             | Preview                                                                        |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| [Wayline](https://github.com/Anhvu1107/wayline-dispatch)                                      | Compare a driver's original run with the shortest round trip through up to nine stops.        | [Demo](https://anhvu1107.github.io/wayline-dispatch/)                          |
+| [Seatline](https://github.com/Anhvu1107/seatline-booking)                                     | Find adjacent seats, reserve a group and see how the API handles competing requests.          | [Demo](https://anhvu1107.github.io/seatline-booking/)                          |
+| [Frostline](https://github.com/Anhvu1107/frostline-monitor)                                   | Simulate temperature changes and see when a room enters or recovers from an alert.            | [Demo](https://anhvu1107.github.io/frostline-monitor/)                         |
+| [Tracepath](https://github.com/Anhvu1107/fullstack-showcase/tree/main/apps/tracepath-planner) | Adjust an estimate and trace the dependencies that move the release date.                     | [Demo](https://anhvu1107.github.io/fullstack-showcase/apps/tracepath-planner/) |
+| [Clearsheet](https://github.com/Anhvu1107/clearsheet-reconcile)                               | Import payments, match unique references and review ambiguous amounts manually.               | [Demo](https://anhvu1107.github.io/clearsheet-reconcile/)                      |
+| [Switchyard](https://github.com/Anhvu1107/fullstack-showcase/tree/main/apps/switchyard-flags) | Preview a cohort of 200 users, publish a rule and restore its previous value.                 | [Demo](https://anhvu1107.github.io/fullstack-showcase/apps/switchyard-flags/)  |
+| [Lotwise](https://github.com/Anhvu1107/lotwise-inventory)                                     | Split an order across lots in expiry order and protect the ledger against partial deductions. | [Demo](https://anhvu1107.github.io/lotwise-inventory/)                         |
+| [Shiftweave](https://github.com/Anhvu1107/shiftweave-roster)                                  | Build a weekly roster while enforcing rest periods, daily coverage and hour limits.           | [Demo](https://anhvu1107.github.io/shiftweave-roster/)                         |
+| [Inkpair](https://github.com/Anhvu1107/fullstack-showcase/tree/main/apps/inkpair-studio)      | Compare foreground and background colors, adjust the text for readability and export CSS.     | [Demo](https://anhvu1107.github.io/fullstack-showcase/apps/inkpair-studio/)    |
+| [Floorvote](https://github.com/Anhvu1107/fullstack-showcase/tree/main/apps/floorvote-ranked)  | Cast a sample ballot and replay each round as votes transfer between topics.                  | [Demo](https://anhvu1107.github.io/fullstack-showcase/apps/floorvote-ranked/)  |
 
-Move the slider and select a square to inspect a sample user. Publish the draft, then restore the previous value.
+The gallery uses static HTML and CSS. JavaScript filters the cards by area of work. Open `index.html` directly or serve it with a static HTTP server.
 
-The GitHub Pages demo stores sample data in your browser. Use **Reset demo** to restore the starting state. Run the server below to try the API and SQLite persistence.
+## Run the workspace
 
-## How it works
+This repository includes the gallery and four independent npm workspaces. The other six projects have dedicated repositories linked above.
 
-A flag-specific FNV-1a hash maps a UTF-8 user key into one of 10,000 buckets. Increasing exposure preserves the original cohort. A 200-user preview shows sampling variation. Publishing snapshots the previous rule for rollback.
-
-Flag keys are preconfigured. The hash provides stable sampling only. Keep authorization and access control separate from flag evaluation. Restore points retain the most recent twelve rule changes.
-
-## Run locally
-
-Use Node.js 24.2 or newer and npm. No external services or API keys are required.
+Use Node.js 24.2 or newer. Install once at the repository root.
 
 ```sh
-git clone https://github.com/Anhvu1107/switchyard-flags.git
-cd switchyard-flags
 npm ci
-npm run build
-npm start
-```
-
-Open [localhost on port 3000](http://127.0.0.1:3000). Set `PORT` or `DB_PATH` to override the defaults. The local database is `flags.db`. For a disposable session use `DB_PATH=:memory:`.
-
-## API
-
-| Request | Result |
-| --- | --- |
-| GET `/api/flags` | Latest state and version |
-| POST `/api/flags` | Check the supplied version, apply a command and persist the result |
-| GET `/api/flags/report` | Computed effective exposure percentage by flag |
-| GET `/api/flags/history` | Latest 30 revisions, operation names and UTC timestamps |
-| GET `/api/flags/evaluate?flag=smart-search&user=guest-19` | Evaluate the published rollout for a user key |
-
-Send the following JSON to `POST /api/flags` with `Content-Type: application/json` on a fresh database. Use the latest version from GET for later edits.
-
-```json
-{
-  "version": 0,
-  "action": {
-    "type": "publish",
-    "flag": {
-      "key": "smart-search",
-      "enabled": true,
-      "percent": 50
-    }
-  }
-}
-```
-
-[Fastify](src/server.ts) validates input with Zod. Each write acquires a SQLite writer lock before checking the version. Malformed commands return 400, stale writes return 409 and rejected business rules return 422. A failure leaves the current revision intact.
-
-[React](src/App.tsx) shares the TypeScript rules with the server. The connected UI checks for changes every five seconds while visible. The standalone browser demo uses local storage and cannot provide SQLite transaction guarantees.
-
-## Verification
-
-```sh
 npm test
 npm run build
-npx playwright-core install chromium
-npm run test:browser
+npm start --workspace=tracepath-planner
 ```
 
-The tests exercise the domain rules, competing updates, rollback and reopening a file-backed database. The browser check starts a temporary server and exercises the built UI at 1360 and 390 pixels. Use `npm run dev:demo` to iterate on the standalone version.
+Open [the local app](http://127.0.0.1:3000). Change the workspace to `inkpair-studio`, `switchyard-flags` or `floorvote-ranked` to run another project. Each app has its own database. To start several at once, give them different `PORT` values.
 
-## Scope
+For browser checks, run `npx playwright-core install chromium` followed by `npm run test:browser`. Running `npm run demo` builds the complete static site in `dist/`. Run `npm run build` again before using a connected app.
 
-This is a local, single-workspace portfolio app with synthetic data. The API binds to loopback and has no user authentication. Each revision stores a whole snapshot for straightforward recovery and inspection. For a shared deployment, add identity and permissions, normalize growing collections and define a retention policy before exposing the service.
+## Start with a problem
 
+- **Concurrency** — [Seatline](https://github.com/Anhvu1107/seatline-booking) rejects a stale booking before it can overwrite an accepted one.
+- **Algorithms** — [Wayline](https://github.com/Anhvu1107/wayline-dispatch) compares a proposed route against an exact solution for a small number of stops.
+- **Observability** — [Frostline](https://github.com/Anhvu1107/frostline-monitor) separates incident acknowledgment from recovery.
+- **Scheduling** — [Tracepath](apps/tracepath-planner) propagates changes in estimates through a dependency graph.

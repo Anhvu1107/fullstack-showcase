@@ -1,0 +1,135 @@
+import type { Props } from "./main";
+
+import { useState } from "react";
+import {
+  Blend,
+  ArrowLeftRight,
+  Download,
+  Plus,
+  X,
+  Sparkles,
+} from "lucide-react";
+import { ratio, suggest } from "./domain";
+export default function App({ state, send }: Props) {
+  const [pair, set] = useState({ fg: "#ef603f", bg: "#fff0ce" });
+  const { fg, bg } = pair;
+  const value = ratio(pair);
+  const css = ":root {\n  --ink: " + fg + ";\n  --paper: " + bg + ";\n}\n";
+  return (
+    <main className="stack">
+      <header className="spread">
+        <div className="brand">
+          <Blend />
+          Inkpair
+        </div>
+        <a
+          className="button"
+          download="tokens.css"
+          href={"data:text/css," + encodeURIComponent(css)}
+        >
+          <Download />
+          Export CSS
+        </a>
+      </header>
+      <section className="layout">
+        <article style={{ background: bg, color: fg }}>
+          <div className="spread">
+            <b>TYPE STUDY &nbsp; / &nbsp; 01</b>
+            <span>✳</span>
+          </div>
+          <h1>
+            Color
+            <br />
+            in context.
+          </h1>
+          <p>
+            A small shift in contrast can change the way a whole page reads.
+          </p>
+          <div className="spread">
+            <span>Regular · 18 px</span>
+            <strong>Aa</strong>
+          </div>
+        </article>
+        <div className="panel stack">
+          <h2>Contrast checker</h2>
+          <div className="controls">
+            {(["fg", "bg"] as const).map((key, i) => (
+              <label key={key}>
+                {i ? "Background" : "Text"}
+                <input
+                  type="color"
+                  value={pair[key]}
+                  onChange={(e) => set({ ...pair, [key]: e.target.value })}
+                />
+                <b>{pair[key]}</b>
+              </label>
+            ))}
+            <button
+              aria-label="Swap colors"
+              onClick={() => set({ fg: bg, bg: fg })}
+            >
+              <ArrowLeftRight />
+            </button>
+          </div>
+          <div className="spread">
+            <strong>{value.toFixed(2)}:1</strong>
+            <small>WCAG 2 · sRGB</small>
+          </div>
+          {(
+            [
+              ["AA normal text", 4.5],
+              ["AA large text", 3],
+              ["AAA normal text", 7],
+            ] as const
+          ).map(([label, n]) => (
+            <div className="spread" key={label}>
+              <span>
+                {label} <small> · {n}:1</small>
+              </span>
+              <b className={"pill " + (value >= n ? "pass" : "")}>
+                {value >= n ? "Pass" : "Fail"}
+              </b>
+            </div>
+          ))}
+          <div className="row actions">
+            {value < 4.5 && (
+              <button onClick={() => set({ ...pair, fg: suggest(pair) })}>
+                <Sparkles />
+                Fix contrast
+              </button>
+            )}
+            <button
+              className="primary"
+              onClick={() => send({ type: "save", pair })}
+            >
+              <Plus />
+              Save pair
+            </button>
+          </div>
+        </div>
+      </section>
+      <div className="spread">
+        <h2>Saved pairs</h2>
+        <small>{state.library.length} / 30</small>
+      </div>
+      <div className="library">
+        {state.library.map((p) => (
+          <div key={p.fg + p.bg}>
+            <button
+              onClick={() => set(p)}
+              style={{ color: p.fg, background: p.bg }}
+            >
+              Aa <span>{ratio(p).toFixed(2)}:1</span>
+            </button>
+            <button
+              aria-label={"Remove " + p.fg}
+              onClick={() => send({ type: "remove", pair: p })}
+            >
+              <X />
+            </button>
+          </div>
+        ))}
+      </div>
+    </main>
+  );
+}
