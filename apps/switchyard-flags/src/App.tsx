@@ -1,3 +1,4 @@
+import { useCanEdit } from "../../../shared/AccountPanel";
 import type { Props } from "./main";
 
 import { useState } from "react";
@@ -10,6 +11,7 @@ import {
 } from "lucide-react";
 import { impact, evaluate, type Flag } from "./domain";
 function Editor({ flag, send }: { flag: Flag; send: Props["send"] }) {
+  const readOnly = !useCanEdit();
   const [draft, edit] = useState(flag);
   const [key, set] = useState("guest-19");
   const decision = evaluate(draft, key.trim());
@@ -89,7 +91,7 @@ function Editor({ flag, send }: { flag: Flag; send: Props["send"] }) {
           </small>
           <button
             className="primary"
-            disabled={!changed}
+            disabled={readOnly || !changed}
             onClick={() => send({ type: "publish", flag: draft })}
           >
             Publish changes <ArrowUpRight />
@@ -124,6 +126,7 @@ function Editor({ flag, send }: { flag: Flag; send: Props["send"] }) {
   );
 }
 export default function App({ state, send }: Props) {
+  const readOnly = !useCanEdit();
   const [index, choose] = useState(0);
   const active = state.flags[index];
   return (
@@ -177,6 +180,7 @@ export default function App({ state, send }: Props) {
           {state.changes.map(({ version, flag }) => (
             <button
               key={version}
+              disabled={readOnly}
               title="Restore this version"
               onClick={() => send({ type: "publish", flag })}
             >

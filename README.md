@@ -38,6 +38,12 @@ Open [the local app](http://127.0.0.1:3000). Change the workspace to `inkpair-st
 
 For browser checks, run `npx playwright-core install chromium` followed by `npm run test:browser`. Running `npm run demo` builds the complete static site in `dist/`. The connected builds stay in each application’s own `dist/` directory. The gallery collects standalone bundles from `demo-dist/`.
 
+## Accounts and performance
+
+Activate `admin` with the private one-time code printed on first startup. Use **Team** to invite an Editor or Viewer and inspect activity. Each connected app enforces its own role checks. The public demos only simulate Viewer and Editor in the browser.
+
+[Account setup and roles](docs/ACCESS.md) · [Load tests across all ten apps](docs/LOAD.md) · [Access tests](shared/testing/access-suite.ts)
+
 ## Shared code
 
 - [Service](shared/service.ts) acquires a SQLite write lock and pairs committed revisions with optional idempotency receipts.

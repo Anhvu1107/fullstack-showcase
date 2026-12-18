@@ -12,6 +12,9 @@
     "test": "node --test gallery.test.mjs && npm test --workspaces",
     "build": "npm run build --workspaces",
     "test:browser": "npm run test:browser --workspaces",
-    "demo": "npm run demo --workspaces && node collect.mjs"
+    "demo": "npm run demo --workspaces && node collect.mjs",
+    "test:load": "npm run test:load --workspaces",
+    "test:smoke": "npm run test:smoke --workspaces",
+    "test:steady": "npm run test:steady --workspaces"
   }
 }

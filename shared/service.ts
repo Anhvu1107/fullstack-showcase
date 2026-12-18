@@ -1,3 +1,4 @@
+import { installAccess } from "./access.ts";
 import { createHash } from "node:crypto";
 import Fastify from "fastify";
 import { DatabaseSync } from "node:sqlite";
@@ -42,6 +43,7 @@ export function createService<State, Action extends { type: string }>(
   db.prepare(
     `INSERT OR IGNORE INTO ${table}_history VALUES(0,'seed',?,CURRENT_TIMESTAMP)`,
   ).run(JSON.stringify(initial));
+  const access = installAccess(api, db, resource);
   const latest = db.prepare(
     `SELECT version,snapshot FROM ${table}_history ORDER BY version DESC LIMIT 1`,
   );
@@ -83,6 +85,10 @@ export function createService<State, Action extends { type: string }>(
     // Acquire the writer lock before reading. No I/O or await inside the transaction.
     db.exec("BEGIN IMMEDIATE");
     try {
+      const actor = access.current(req);
+      if (!actor || actor.role === "viewer")
+        return reply.code(403).send({ message: "Write access required." });
+      const receiptKey = actor.id + ":" + key;
       const current = read();
       // Look for a receipt before testing the revision so a retry still works after other writes.
       if (key) {
@@ -90,7 +96,7 @@ export function createService<State, Action extends { type: string }>(
           .prepare(
             `SELECT fingerprint,version FROM ${table}_receipts WHERE request_key=?`,
           )
-          .get(key);
+          .get(receiptKey);
         if (receipt) {
           if (receipt.fingerprint !== fingerprint) {
             reply.code(409);
@@ -121,10 +127,11 @@ export function createService<State, Action extends { type: string }>(
       ).run(version + 1, action.type, JSON.stringify(state));
       if (key)
         db.prepare(`INSERT INTO ${table}_receipts VALUES (?,?,?)`).run(
-          key,
+          receiptKey,
           fingerprint,
           version + 1,
         );
+      access.audit(actor.username, action.type, "v" + (version + 1));
       db.exec("COMMIT");
       reply.header("Committed-Version", String(version + 1));
       return { version: version + 1, state };
@@ -132,5 +139,5 @@ export function createService<State, Action extends { type: string }>(
       if (db.isTransaction) db.exec("ROLLBACK");
     }
   });
-  return api;
+  return Object.assign(api, { setupKey: access.setupKey });
 }

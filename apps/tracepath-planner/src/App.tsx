@@ -1,3 +1,4 @@
+import { useCanEdit } from "../../../shared/AccountPanel";
 import type { Props } from "./main";
 
 import { useState } from "react";
@@ -91,6 +92,7 @@ function Editor({
   );
 }
 export default function App({ state, send, saving }: Props) {
+  const readOnly = !useCanEdit();
   const [id, set] = useState(4);
   const plan = report(state);
   const [detail, zoom] = useState(false);
@@ -200,7 +202,7 @@ export default function App({ state, send, saving }: Props) {
           key={JSON.stringify(task)}
           state={state}
           send={send}
-          saving={saving}
+          saving={readOnly || saving}
           onSave={() => set(task.id)}
         />
       </div>

@@ -1,3 +1,4 @@
+import { checkLogin } from "../../../shared/testing/browser.mjs";
 import { chromium } from "playwright-core";
 import serve from "@fastify/static";
 import { createApi } from "../src/server.ts";
@@ -41,6 +42,8 @@ try {
         if (r.status() >= 400) errors.push(r.url() + " " + r.status());
       });
       await page.goto(process.env.DEMO_URL || local, { timeout: 30000 });
+      await checkLogin(page, app, local, demo);
+
       await page.locator("h1").waitFor();
       await page
         .getByText(demo ? "Local demo" : "Connected · SQLite", { exact: false })

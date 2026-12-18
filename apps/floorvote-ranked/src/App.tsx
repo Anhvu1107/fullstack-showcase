@@ -1,3 +1,4 @@
+import { useCanEdit } from "../../../shared/AccountPanel";
 import type { Props } from "./main";
 
 import { useState } from "react";
@@ -12,6 +13,7 @@ import {
 import { transfers, titles, report } from "./domain";
 const colors = ["#2e5db2", "#e9784a", "#438468", "#9566c1"];
 export default function App({ state, send }: Props) {
+  const readOnly = !useCanEdit();
   const [rank, set] = useState([0, 1, 2, 3]),
     [step, go] = useState(0),
     [voted, done] = useState(false);
@@ -94,6 +96,7 @@ export default function App({ state, send }: Props) {
             </div>
           ))}
           <button
+            disabled={readOnly}
             className="primary"
             onClick={async () => {
               if (await send({ type: "vote", ranking: rank.slice(0, limit) })) {

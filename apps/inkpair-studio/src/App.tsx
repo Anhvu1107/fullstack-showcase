@@ -1,3 +1,4 @@
+import { useCanEdit } from "../../../shared/AccountPanel";
 import type { Props } from "./main";
 
 import { useState, useEffect } from "react";
@@ -11,6 +12,7 @@ import {
 } from "lucide-react";
 import { ratio, suggest, normalizeHex, fromHash } from "./domain";
 export default function App({ state, send }: Props) {
+  const readOnly = !useCanEdit();
   const [pair, set] = useState(
     () => fromHash(location.hash) ?? { fg: "#ef603f", bg: "#fff0ce" },
   );
@@ -162,7 +164,7 @@ export default function App({ state, send }: Props) {
             )}
             <button
               className="primary"
-              disabled={!!invalid}
+              disabled={readOnly || !!invalid}
               onClick={() => send({ type: "save", pair })}
             >
               <Plus />
@@ -189,6 +191,7 @@ export default function App({ state, send }: Props) {
               Aa <span>{ratio(p).toFixed(2)}:1</span>
             </button>
             <button
+              disabled={readOnly}
               aria-label={"Remove " + p.fg}
               onClick={() => send({ type: "remove", pair: p })}
             >

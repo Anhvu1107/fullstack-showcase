@@ -1,3 +1,4 @@
+import { Access, useCanEdit } from "./AccountPanel";
 import { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { RotateCcw, CodeXml, RefreshCw, X, LayoutGrid } from "lucide-react";
@@ -19,6 +20,7 @@ export function mount<State, Action>(
     domain,
   );
   function Workspace() {
+    const canEdit = useCanEdit();
     const [snapshot, update] = useState<Snapshot>();
     const [message, warn] = useState("");
     const [error, failed] = useState("");
@@ -62,7 +64,7 @@ export function mount<State, Action>(
       };
     }, []);
     async function send(action: Action) {
-      if (!snapshot || pending.current || error) return false;
+      if (!canEdit || !snapshot || pending.current || error) return false;
       pending.current = true;
       serial.current++;
       busy(true);
@@ -149,7 +151,10 @@ export function mount<State, Action>(
                     : "Connected · SQLite"}
             {snapshot && !error ? " · v" + snapshot.version : ""}
           </span>
-          <button disabled={saving} onClick={demo ? reset : refresh}>
+          <button
+            disabled={saving || (demo && !canEdit)}
+            onClick={demo ? reset : refresh}
+          >
             {demo ? <RotateCcw size={14} /> : <RefreshCw size={14} />}
             {demo ? "Reset demo" : "Refresh"}
           </button>
@@ -169,5 +174,9 @@ export function mount<State, Action>(
       </>
     );
   }
-  createRoot(document.getElementById("root")!).render(<Workspace />);
+  createRoot(document.getElementById("root")!).render(
+    <Access name={name} demo={demo}>
+      <Workspace />
+    </Access>,
+  );
 }
