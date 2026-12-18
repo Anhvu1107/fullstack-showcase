@@ -36,6 +36,8 @@ try {
     for (const path of ["/", "/vi.html"]) {
       await page.goto(origin + path);
       await page.locator("#identity a").waitFor();
+      assert.equal(await page.locator("h1, .intro").count(), 0);
+      assert.equal(await page.title(), "Anhvu1107");
       assert.equal(await page.locator("article .launch").count(), 10);
       await layout();
     }

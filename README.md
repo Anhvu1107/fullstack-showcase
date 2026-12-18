@@ -1,5 +1,3 @@
-# Full-stack projects
-
 [Xem portfolio tiếng Việt](https://anhvu-fullstack.chatgpt-busi-6836.chatgpt.site/vi.html) · [Open the live portfolio](https://anhvu-fullstack.chatgpt-busi-6836.chatgpt.site/)
 
 [![Project gallery with Wayline and Seatline](gallery.png)](https://anhvu-fullstack.chatgpt-busi-6836.chatgpt.site/)

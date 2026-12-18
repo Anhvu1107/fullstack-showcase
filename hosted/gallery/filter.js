@@ -24,33 +24,15 @@ function filtersExist(index) {
 }
 
 async function identity() {
-  const box = document.querySelector("#identity"),
-    vi = document.documentElement.lang === "vi";
+  const box = document.querySelector("#identity");
+  const vi = document.documentElement.lang === "vi";
+  const link = document.createElement("a");
+  link.target = "_top";
   try {
-    const res = await fetch("/api/session", { cache: "no-store" });
-    if (!res.ok) throw Error();
-    const { user } = await res.json();
-    const text = document.createElement("span"),
-      title = document.createElement("strong"),
-      small = document.createElement("small"),
-      link = document.createElement("a");
-    title.textContent = user
-      ? vi
-        ? "Đã đăng nhập · Không gian riêng"
-        : "Signed in · Personal workspace"
-      : vi
-        ? "Trải nghiệm bản chạy thật"
-        : "Try the live apps";
-    if (user) {
-      const id = document.createElement("code");
-      id.textContent = user.id;
-      small.append(vi ? "Mã chia sẻ của bạn  " : "Your workspace ID  ", id);
-    } else
-      small.textContent = vi
-        ? "Mở ứng dụng bất kỳ sau khi đăng nhập. Chỉ dùng dữ liệu mẫu."
-        : "Open any project after signing in. Please use sample data only.";
-    text.append(title, small);
-    link.target = "_top";
+    const response = await fetch("/api/session", { cache: "no-store" });
+    if (!response.ok) throw Error();
+    const { user } = await response.json();
+    if (user) link.dataset.signedIn = "";
     link.href =
       (user ? "/signout-with-chatgpt" : "/signin-with-chatgpt") +
       "?return_to=" +
@@ -62,12 +44,11 @@ async function identity() {
       : vi
         ? "Đăng nhập bằng ChatGPT"
         : "Sign in with ChatGPT";
-    box.replaceChildren(text, link);
   } catch {
-    box.textContent = vi
-      ? "Không thể kết nối. Vui lòng tải lại trang."
-      : "Connection unavailable. Reload to try again.";
+    link.href = location.href;
+    link.textContent = vi ? "Thử kết nối lại" : "Retry connection";
   }
+  box.replaceChildren(link);
 }
 window.addEventListener("pageshow", identity);
 document.addEventListener("visibilitychange", () => {
