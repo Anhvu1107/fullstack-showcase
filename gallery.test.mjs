@@ -21,7 +21,7 @@ test("ten unique projects have local screenshots and links", () => {
   for (const [, slug, card] of projects) {
     assert.ok(existsSync("shots/" + slug + ".png"));
     assert.ok(card.includes("https://github.com/Anhvu1107/"));
-    assert.ok(card.includes("https://anhvu1107.github.io/"));
+    assert.ok(card.includes("https://anhvu-fullstack.chatgpt-busi-6836.chatgpt.site/apps/" + slug + "/"));
   }
 });
 test("all local workspaces have a matching project card", () => {
